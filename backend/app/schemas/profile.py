@@ -47,6 +47,24 @@ ALLERGEN_ALIASES = {
     "shrimp": ["shellfish"],
 }
 
+def normalize_allergen_list(values: list[str]) -> list[str]:
+    normalized = set()
+
+    for value in values:
+        key = (
+            value.strip()
+            .lower()
+            .replace(" ", "_")
+            .replace("-", "_")
+        )
+
+        if key not in ALLERGEN_ALIASES:
+            raise ValueError(f"Unsupported allergen: {value}")
+
+        normalized.update(ALLERGEN_ALIASES[key])
+
+    return sorted(normalized)
+
 
 class OrderingProfile(BaseModel):
     diet: Diet
@@ -78,22 +96,7 @@ class OrderingProfile(BaseModel):
     @field_validator("allergens")
     @classmethod
     def normalize_allergens(cls, values: list[str]) -> list[str]:
-        normalized = set()
-
-        for value in values:
-            key = (
-                value.strip()
-                .lower()
-                .replace(" ", "_")
-                .replace("-", "_")
-            )
-
-            if key not in ALLERGEN_ALIASES:
-                raise ValueError(f"Unsupported allergen: {value}")
-
-            normalized.update(ALLERGEN_ALIASES[key])
-
-        return sorted(normalized)
+        return normalize_allergen_list(values)
 
 
 class ProfileInput(OrderingProfile):

@@ -9,6 +9,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.config import settings
 from app.database import engine
 from app.api import auth, profile, eval as eval_api
+from app.api import restaurants
 
 
 logger = logging.getLogger(__name__)
@@ -30,6 +31,7 @@ app = FastAPI(
 app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(eval_api.router)
+app.include_router(restaurants.router)
 
 @app.get("/")
 async def root():
