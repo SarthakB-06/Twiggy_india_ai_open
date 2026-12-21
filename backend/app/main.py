@@ -11,14 +11,22 @@ from app.database import engine
 from app.api import auth, profile, eval as eval_api
 from app.api import restaurants
 
+from app.mcp_server.server import (
+    mcp,
+    authenticated_mcp_app,
+)
+
 
 logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    yield
-    await engine.dispose()
+    try:
+        async with mcp.session_manager.run():
+            yield
+    finally:
+        await engine.dispose()
 
 
 app = FastAPI(
@@ -32,6 +40,13 @@ app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(eval_api.router)
 app.include_router(restaurants.router)
+
+app.add_route(
+    "/mcp",
+    authenticated_mcp_app,
+    methods=["GET", "POST", "DELETE"],
+    include_in_schema=False,
+)
 
 @app.get("/")
 async def root():

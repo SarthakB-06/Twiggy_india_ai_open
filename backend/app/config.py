@@ -29,6 +29,22 @@ class Settings(BaseSettings):
         gt=0,
     )
 
+    mcp_allowed_hosts: list[str] = Field(
+    default_factory=lambda: [
+        "127.0.0.1",
+        "127.0.0.1:*",
+        "localhost",
+        "localhost:*",
+    ]
+    )
+
+    mcp_allowed_origins: list[str] = Field(
+        default_factory=lambda: [
+            "http://127.0.0.1:*",
+            "http://localhost:*",
+        ]
+    )
+
 
 @lru_cache
 def get_settings() -> Settings:
