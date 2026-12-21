@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import Field, SecretStr
 
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -19,6 +20,13 @@ class Settings(BaseSettings):
         env_file=ROOT_DIR / ".env",
         env_file_encoding="utf-8",
         extra="ignore",
+    )
+
+    jwt_secret: SecretStr = Field(min_length=32)
+
+    jwt_access_token_minutes: int = Field(
+        default=1440,
+        gt=0,
     )
 
 

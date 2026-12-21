@@ -8,6 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.config import settings
 from app.database import engine
+from app.api import auth, profile, eval as eval_api
 
 
 logger = logging.getLogger(__name__)
@@ -26,6 +27,9 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.include_router(auth.router)
+app.include_router(profile.router)
+app.include_router(eval_api.router)
 
 @app.get("/")
 async def root():
