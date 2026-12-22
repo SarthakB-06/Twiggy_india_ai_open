@@ -10,6 +10,7 @@ from app.config import settings
 from app.database import engine
 from app.api import auth, profile, eval as eval_api
 from app.api import restaurants
+from app.api import cart
 
 from app.mcp_server.server import (
     mcp,
@@ -40,6 +41,7 @@ app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(eval_api.router)
 app.include_router(restaurants.router)
+app.include_router(cart.router)
 
 app.add_route(
     "/mcp",

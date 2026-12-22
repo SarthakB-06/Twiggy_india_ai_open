@@ -18,6 +18,15 @@ from app.schemas.restaurant import (
 
 from app.services import restaurant_service
 
+from app.schemas.cart import (
+    CartMutation,
+    CartOperation,
+    CartResponse,
+)
+
+from app.services import cart_service
+from app.services.errors import CommerceError
+
 
 def register_tools(mcp: FastMCP) -> None:
 
@@ -129,3 +138,98 @@ def register_tools(mcp: FastMCP) -> None:
                 )
 
             return menu
+
+    @mcp.tool(name="view_cart")
+    async def view_cart(
+        ctx: Context,
+    ) -> CartResponse:
+        """
+        Retrieve the authenticated user's current cart.
+
+        Returns items, quantities, total price, active budget,
+        delivery ETA, policy violations and cart revision.
+
+        Call this tool when resolving conversational references
+        to existing cart items.
+        """
+
+        async with AsyncSessionLocal() as db:
+
+            user = await get_current_mcp_user(ctx, db)
+
+            return await cart_service.view_cart(
+                db,
+                user,
+            )
+
+
+    @mcp.tool(name="add_to_cart")
+    async def add_to_cart(
+        ctx: Context,
+        dish_id: str | None = None,
+        quantity: int | None = None,
+        operation: CartOperation = "add",
+        replacement_dish_id: str | None = None,
+        diet: Diet | None = None,
+        exclude_allergens: list[str] | None = None,
+        max_total: Decimal | None = None,
+        max_eta_minutes: int | None = None,
+    ) -> CartResponse:
+        """
+        Modify the authenticated user's cart.
+
+        Supported operations:
+
+        add: Add a dish by ID. Quantity defaults to one.
+
+        set_quantity: Set an existing dish to an exact quantity.
+
+        remove: Remove an existing dish entirely.
+
+        replace: Atomically replace an existing dish with another dish.
+        Specify replacement_dish_id. Retains quantity unless supplied.
+
+        clear: Empty the cart and reset order-specific restrictions.
+
+        set_budget: Explicitly change the active cart budget using
+        max_total. Only use when the user explicitly requests or
+        approves a budget change.
+
+        max_total is the total cart budget in INR.
+        Additional dietary, allergen and ETA restrictions are retained
+        across subsequent cart operations.
+
+        Every addition and replacement is validated against the user's
+        saved profile, cart restrictions and restaurant availability.
+
+        Returns the updated cart or a policy error.
+        """
+
+        mutation = CartMutation(
+            operation=operation,
+            dish_id=dish_id,
+            replacement_dish_id=replacement_dish_id,
+            quantity=quantity,
+            diet=diet,
+            exclude_allergens=exclude_allergens or [],
+            max_total=max_total,
+            max_eta_minutes=max_eta_minutes,
+        )
+
+        async with AsyncSessionLocal() as db:
+
+            user = await get_current_mcp_user(ctx, db)
+
+            try:
+
+                return await cart_service.mutate_cart(
+                    db,
+                    user,
+                    mutation,
+                )
+
+            except CommerceError as error:
+
+                raise ToolError(
+                    f"{error.code}: {error.message}"
+                ) from error
