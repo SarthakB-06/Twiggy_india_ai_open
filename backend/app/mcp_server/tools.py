@@ -27,6 +27,16 @@ from app.schemas.cart import (
 from app.services import cart_service
 from app.services.errors import CommerceError
 
+import uuid
+
+from app.schemas.order import (
+    PreviewResponse,
+    PlacementResponse,
+    OrderResponse,
+)
+
+from app.services import order_service
+
 
 def register_tools(mcp: FastMCP) -> None:
 
@@ -233,3 +243,129 @@ def register_tools(mcp: FastMCP) -> None:
                 raise ToolError(
                     f"{error.code}: {error.message}"
                 ) from error
+
+
+    @mcp.tool(name="preview_order")
+    async def preview_order(
+        ctx: Context,
+    ) -> PreviewResponse:
+        """
+        Validate the current cart and generate an order preview.
+
+        Returns the exact cart contents, total, delivery ETA,
+        confirmation ID and expiration time.
+
+        Show the preview to the user and wait for explicit approval
+        before calling place_order.
+
+        Orders exceeding INR 2000 require a second confirmation.
+        """
+
+        async with AsyncSessionLocal() as db:
+
+            user = await get_current_mcp_user(ctx, db)
+
+            try:
+
+                return await order_service.preview_order(
+                    db,
+                    user,
+                )
+
+            except CommerceError as error:
+                raise ToolError(str(error)) from error
+
+
+    @mcp.tool(name="place_order")
+    async def place_order(
+        ctx: Context,
+        confirmation_id: uuid.UUID,
+    ) -> PlacementResponse:
+        """
+        Place an order using a valid confirmation ID.
+
+        Call only after explicit user approval of the exact preview.
+
+        If the response status is SECOND_CONFIRMATION_REQUIRED,
+        display the total to the user and ask for approval again.
+
+        Use the newly returned confirmation ID only after the user
+        gives that second approval.
+
+        Expired or stale confirmations are rejected.
+        Retrying a successful confirmation returns the existing order.
+        """
+
+        async with AsyncSessionLocal() as db:
+
+            user = await get_current_mcp_user(ctx, db)
+
+            try:
+
+                return await order_service.place_order(
+                    db,
+                    user,
+                    confirmation_id,
+                )
+
+            except CommerceError as error:
+                raise ToolError(str(error)) from error
+
+
+    @mcp.tool(
+        name="track_order",
+        annotations=ToolAnnotations(readOnlyHint=True),
+    )
+    async def track_order(
+        ctx: Context,
+        order_id: uuid.UUID,
+    ) -> OrderResponse:
+        """
+        Retrieve the current status and timeline of an order owned
+        by the authenticated user.
+        """
+
+        async with AsyncSessionLocal() as db:
+
+            user = await get_current_mcp_user(ctx, db)
+
+            try:
+
+                return await order_service.track_order(
+                    db,
+                    user,
+                    order_id,
+                )
+
+            except CommerceError as error:
+                raise ToolError(str(error)) from error
+
+
+    @mcp.tool(name="cancel_order")
+    async def cancel_order(
+        ctx: Context,
+        order_id: uuid.UUID,
+    ) -> OrderResponse:
+        """
+        Cancel an order belonging to the authenticated user.
+
+        Orders can be cancelled before they go out for delivery.
+        Repeated cancellation requests return the cancelled order.
+
+        Call when the user explicitly requests cancellation.
+        """
+
+        async with AsyncSessionLocal() as db:
+
+            user = await get_current_mcp_user(ctx, db)
+
+            try:
+
+                return await order_service.cancel_order(
+                    db,
+                    user,
+                    order_id,
+                )
+
+            except CommerceError as error:
+                raise ToolError(str(error)) from error

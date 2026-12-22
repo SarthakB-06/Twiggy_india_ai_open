@@ -45,6 +45,16 @@ class Settings(BaseSettings):
         ]
     )
 
+    confirmation_ttl_seconds: int = Field(
+    default=300,
+    gt=0,
+    )
+
+    order_simulation_seconds_per_minute: float = Field(
+        default=1.0,
+        gt=0,
+    )
+
 
 @lru_cache
 def get_settings() -> Settings:

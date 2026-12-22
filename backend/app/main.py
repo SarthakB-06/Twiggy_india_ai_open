@@ -17,15 +17,36 @@ from app.mcp_server.server import (
     authenticated_mcp_app,
 )
 
+import asyncio
+from contextlib import suppress
+
+from app.api import orders
+from app.services.simulator import run_order_simulator
+
 
 logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+
     try:
+
         async with mcp.session_manager.run():
-            yield
+
+            simulator_task = asyncio.create_task(
+                run_order_simulator()
+            )
+
+            try:
+                yield
+
+            finally:
+                simulator_task.cancel()
+
+                with suppress(asyncio.CancelledError):
+                    await simulator_task
+
     finally:
         await engine.dispose()
 
@@ -42,6 +63,7 @@ app.include_router(profile.router)
 app.include_router(eval_api.router)
 app.include_router(restaurants.router)
 app.include_router(cart.router)
+app.include_router(orders.router)
 
 app.add_route(
     "/mcp",
