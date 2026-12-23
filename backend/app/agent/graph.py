@@ -17,6 +17,11 @@ from app.agent.state import GenieState, TurnMetrics
 from app.agent.mcp_client import execute_tool
 from app.schemas.cart import CartMutation
 
+import asyncio
+import re
+
+from groq import RateLimitError
+
 class TurnContext:
 
     def __init__(
@@ -51,9 +56,9 @@ def create_model() -> ChatGroq:
         model=settings.genie_model,
         api_key=settings.groq_api_key,
         temperature=0,
-        max_tokens=1500,
+        max_tokens=1000,
         timeout=30,
-        max_retries=1,
+        max_retries=0,
     )
 
 def record_usage(
@@ -162,23 +167,23 @@ def remember_dishes(
 
         context.recent_dishes = [
             {
-                **dish,
+                **compact_dish(dish),
                 "restaurant_name": restaurant["name"],
             }
             for restaurant in data["restaurants"]
             for dish in restaurant["matching_dishes"]
-        ][:25]
+        ][:10]
 
     elif name == "get_menu":
 
         context.recent_dishes = [
             {
-                **dish,
+                **compact_dish(dish),
                 "restaurant_name": data["restaurant"]["name"],
             }
             for dish in data["dishes"]
             if dish["eligible"]
-        ][:25]
+        ][:10]
 
 
 def format_preview(data: dict) -> str:
@@ -234,8 +239,10 @@ def build_graph(
 
     async def reason(state: GenieState):
 
-        response = await model_with_tools.ainvoke(
-            state["messages"]
+        response = await invoke_with_retry(
+            model_with_tools,
+            state["messages"],
+            context,
         )
 
         record_usage(context, response)
@@ -372,6 +379,10 @@ def build_graph(
 
             else:
 
+                if name == "search_restaurants":
+                    arguments.setdefault("limit", 3)
+                    arguments.setdefault("dishes_per_restaurant", 2)
+
                 result = await traced_tool_call(
                     context,
                     name,
@@ -409,8 +420,9 @@ def build_graph(
                     name=name,
                     tool_call_id=call["id"],
                     content=json.dumps(
-                        result,
+                        compact_tool_result(name, result),
                         ensure_ascii=False,
+                        separators=(",", ":"),
                     ),
                 )
             )
@@ -433,50 +445,46 @@ def build_graph(
 
     async def respond(state: GenieState):
 
-        messages = state["messages"] + [
-            HumanMessage(
-                content=(
-                    "Write the final user-facing response based "
-                    "on the preceding conversation and actual tool "
-                    "results. Do not make another tool call. "
-                    "Do not invent an order, price or confirmation."
+        last = state["messages"][-1]
+
+        if isinstance(last, AIMessage) and not last.tool_calls:
+
+            if isinstance(last.content, str) and last.content.strip():
+
+                reply = last.content.strip()
+
+                placement_claim = re.search(
+                    r"\b(?:your|the|this|new)\s+order\s+"
+                    r"(?:has\s+been\s+|was\s+|is\s+)?"
+                    r"(?:successfully\s+)?(?:placed|confirmed)"
+                    r"\b",
+                    reply,
+                    re.IGNORECASE,
                 )
-            )
-        ]
 
-        combined = None
-        reply = ""
+                tracking_performed = any(
+                    isinstance(message, ToolMessage)
+                    and message.name == "track_order"
+                    for message in state["messages"]
+                )
 
-        async for chunk in model.astream(messages):
+                if placement_claim and not tracking_performed:
 
-            combined = (
-                chunk
-                if combined is None
-                else combined + chunk
-            )
+                    return {
+                        "reply": (
+                            "No new order has been placed. "
+                            "Please review your cart and request "
+                            "a checkout preview when you're ready."
+                        )
+                    }
 
-            if isinstance(chunk.content, str):
-
-                text = chunk.content
-
-                if text:
-                    reply += text
-
-                    context.emit(
-                        "delta",
-                        {"text": text},
-                    )
-
-                    context.streamed_reply = True
-
-        if combined is not None:
-            record_usage(context, combined)
+                return {"reply": reply}
 
         return {
-            "reply": reply or (
-                "Could you tell me a little more about "
-                "what you'd like to order?"
-            ),
+            "reply": (
+                "I couldn't complete the request within this turn. "
+                "Could you narrow down what you'd like?"
+            )
         }
 
     graph = StateGraph(GenieState)
@@ -500,3 +508,144 @@ def build_graph(
     graph.add_edge("respond", END)
 
     return graph.compile()
+
+
+def rate_limit_delay(
+    error: RateLimitError,
+    attempt: int,
+) -> float:
+
+    retry_after = error.response.headers.get("retry-after")
+
+    if retry_after:
+
+        try:
+            return max(0.0, float(retry_after)) + 0.25
+
+        except ValueError:
+            pass
+
+    match = re.search(
+        r"try again in\s+([\d.]+)\s*(ms|s)",
+        str(error),
+        re.IGNORECASE,
+    )
+
+    if match:
+
+        value = float(match.group(1))
+
+        if match.group(2).lower() == "ms":
+            value /= 1000
+
+        return value + 0.25
+
+    return 2 ** attempt
+
+
+async def invoke_with_retry(
+    model,
+    messages,
+    context: TurnContext,
+):
+
+    for attempt in range(3):
+
+        try:
+
+            return await model.ainvoke(messages)
+
+        except RateLimitError as error:
+
+            delay = rate_limit_delay(error, attempt)
+
+            if attempt == 2 or delay > 60:
+                raise
+
+            context.emit(
+                "status",
+                {
+                    "message": (
+                        "Genie is temporarily rate limited. "
+                        "Retrying shortly..."
+                    ),
+                },
+            )
+
+            await asyncio.sleep(delay)
+
+
+def compact_dish(dish: dict) -> dict:
+
+    return {
+        "id": dish["id"],
+        "name": dish["name"],
+        "veg_type": dish["veg_type"],
+        "jain_friendly": dish["jain_friendly"],
+        "allergens": dish["allergens"],
+        "spice_level": dish["spice_level"],
+        "price": dish["price"],
+        "quantity": dish.get("quantity", 1),
+        "line_total": dish["line_total"],
+        "eta_minutes": dish["eta_minutes"],
+        "eligible": dish["eligible"],
+    }
+
+
+def compact_tool_result(
+    name: str,
+    result: dict,
+) -> dict:
+
+    if not result["ok"]:
+        return result
+
+    data = result["data"]
+
+    if name == "search_restaurants":
+
+        return {
+            "ok": True,
+            "data": {
+                "restaurants": [
+                    {
+                        "id": restaurant["id"],
+                        "name": restaurant["name"],
+                        "cuisine": restaurant["cuisine"],
+                        "rating": restaurant["rating"],
+                        "matching_dishes": [
+                            compact_dish(dish)
+                            for dish in restaurant["matching_dishes"]
+                        ],
+                    }
+                    for restaurant in data["restaurants"]
+                ],
+                "total_dishes": data["total_dishes"],
+                "applied_max_total": data["applied_max_total"],
+            },
+        }
+
+    if name == "get_menu":
+
+        return {
+            "ok": True,
+            "data": {
+                "restaurant": {
+                    "id": data["restaurant"]["id"],
+                    "name": data["restaurant"]["name"],
+                },
+                "dishes": [
+                    {
+                        **compact_dish(dish),
+                        **(
+                            {"violations": dish["violations"]}
+                            if dish["violations"]
+                            else {}
+                        ),
+                    }
+                    for dish in data["dishes"]
+                ],
+            },
+        }
+
+    return result

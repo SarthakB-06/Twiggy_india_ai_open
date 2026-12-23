@@ -25,6 +25,7 @@ from app.agent.mcp_client import (
 )
 from app.agent.prompts import SYSTEM_PROMPT
 from app.agent.state import is_explicit_approval
+from app.agent.safety import direct_food_conflict
 
 async def get_conversation(
     db,
@@ -105,6 +106,7 @@ async def handle_order_approval(
     conversation.pending = None
 
     conversation.last_order_id = data["order_id"]
+    context.recent_dishes = []
 
     order = data["order"]
 
@@ -155,7 +157,7 @@ def build_messages(
         )
     ]
 
-    for entry in conversation.history[-12:]:
+    for entry in conversation.history[-6:]:
 
         if entry["role"] == "user":
             messages.append(
@@ -253,6 +255,22 @@ async def run_turn(
 
                 # New instructions revoke pending approval.
                 conversation.pending = None
+
+            if reply is None and not approved:
+
+                conflict = direct_food_conflict(
+                    user_message,
+                    profile,
+                )
+
+                if conflict:
+
+                    conversation.pending = None
+
+                    reply = (
+                        f"{conflict} "
+                        "Would you like me to find a suitable alternative?"
+                    )
 
             if reply is None:
 
