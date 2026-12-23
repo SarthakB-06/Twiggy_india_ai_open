@@ -23,6 +23,7 @@ from contextlib import suppress
 from app.api import orders
 from app.services.simulator import run_order_simulator
 
+from app.api import chat
 
 logger = logging.getLogger(__name__)
 
@@ -64,6 +65,7 @@ app.include_router(eval_api.router)
 app.include_router(restaurants.router)
 app.include_router(cart.router)
 app.include_router(orders.router)
+app.include_router(chat.router)
 
 app.add_route(
     "/mcp",

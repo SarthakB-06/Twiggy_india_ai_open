@@ -4,6 +4,8 @@ from app.models.dish import Dish
 from app.models.cart import Cart, CartItem
 from app.models.confirmation import OrderConfirmation
 from app.models.order import Order, OrderItem
+from app.models.conversation import Conversation
+
 
 __all__ = [
     "User",
@@ -14,4 +16,5 @@ __all__ = [
     "OrderConfirmation",
     "Order",
     "OrderItem",
+    "Conversation"
 ]

@@ -55,6 +55,20 @@ class Settings(BaseSettings):
         gt=0,
     )
 
+    groq_api_key: SecretStr
+
+    genie_model: str = "openai/gpt-oss-120b"
+
+    genie_mcp_url: str = "http://127.0.0.1:8000/mcp"
+
+    genie_max_steps: int = Field(default=8, gt=0)
+
+    genie_max_tool_calls: int = Field(default=12, gt=0)
+
+    genie_input_cost_per_million: float = 0.33
+
+    genie_output_cost_per_million: float = 0.71
+
 
 @lru_cache
 def get_settings() -> Settings:
