@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-twiggy-50: #fff5ee;
+  --color-twiggy-100: #ffe7d6;
+  --color-twiggy-500: #ec652d;
+  --color-twiggy-600: #cf4e1c;
+  --color-twiggy-700: #ad3d14;
+
+  --color-canvas: #fbf8f3;
+  --color-ink: #202820;
+  --color-muted: #737871;
+  --color-line: #e7e5df;
+  --color-safety: #267a50;
+
+  --font-sans: "Inter", "Segoe UI", sans-serif;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+button,
+input,
+select,
+textarea {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-twiggy-500);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-line bg-white
+      px-4 py-3 text-sm text-ink
+      placeholder:text-muted
+      focus:border-twiggy-500 focus:outline-none
+      focus:ring-2 focus:ring-twiggy-100;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+      rounded-xl bg-twiggy-600 px-5 py-3
+      text-sm font-semibold text-white
+      hover:bg-twiggy-700;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+      rounded-xl border border-line bg-white px-5 py-3
+      text-sm font-medium text-ink hover:bg-twiggy-50;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-line bg-white;
+  }
+}
