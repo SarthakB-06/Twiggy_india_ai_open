@@ -597,7 +597,7 @@ def compact_tool_result(
     result: dict,
 ) -> dict:
 
-    if not result["ok"]:
+    if not result["ok"] or "data" not in result:
         return result
 
     data = result["data"]
