@@ -1,102 +1,415 @@
 import {
-  Sparkles,
-  ShieldCheck,
-  MapPin,
-  IndianRupee,
-  Leaf,
-} from "lucide-react";
+  useEffect,
+  useRef,
+} from "react";
 
 import { Link } from "react-router-dom";
+
+import {
+  Sparkles,
+  Flame,
+  Clock3,
+  Wallet,
+  Leaf,
+  ShieldCheck,
+  MapPin,
+  LoaderCircle,
+  RefreshCw,
+  CircleAlert,
+  Settings2,
+} from "lucide-react";
+
 import { useAuthStore } from "../stores/authStore";
+import { useGenieChat } from "../hooks/useGenieChat";
 
 import {
   DIET_OPTIONS,
   profileBudget,
+  type UserProfile,
 } from "../types/auth";
 
-export default function GeniePage() {
-  const user = useAuthStore((state) => state.user);
+import ChatMessage from "../components/chat/ChatMessage";
+import ChatComposer from "../components/chat/ChatComposer";
+import ApprovalCard from "../components/chat/ApprovalCard";
 
-  if (!user) return null;
+const SUGGESTIONS = [
+  {
+    icon: Flame,
+    title: "Something spicy",
+    prompt: "Suggest something spicy under ₹300.",
+    color: "bg-orange-50 text-orange-600",
+  },
+  {
+    icon: Clock3,
+    title: "Quick delivery",
+    prompt: "Find food that can arrive within 30 minutes.",
+    color: "bg-blue-50 text-blue-600",
+  },
+  {
+    icon: Wallet,
+    title: "Budget-friendly",
+    prompt: "Find a suitable meal under ₹200.",
+    color: "bg-green-50 text-green-700",
+  },
+  {
+    icon: Leaf,
+    title: "Surprise me",
+    prompt: "Recommend something based on my saved preferences.",
+    color: "bg-amber-50 text-amber-700",
+  },
+];
 
-  const diet = DIET_OPTIONS.find(
-    (option) => option.value === user.diet,
-  )?.label;
+function PreferencesPanel({
+  user,
+}: {
+  user: UserProfile;
+}) {
+  const dietLabel =
+    DIET_OPTIONS.find(
+      (option) => option.value === user.diet,
+    )?.label || user.diet;
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-5 py-16">
-      <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-twiggy-100 text-twiggy-600">
-        <Sparkles size={36} />
-      </div>
-
-      <h1 className="mt-6 text-center text-4xl font-bold tracking-tight">
-        Hello, {user.name?.split(" ")[0] || "there"}!
-      </h1>
-
-      <p className="mt-3 text-center text-muted">
-        Your personal food ordering assistant.
-      </p>
-
-      <section className="panel mt-10 p-6">
+    <aside className="hidden w-64 shrink-0 border-r border-line bg-white p-5 lg:block">
+      <div className="sticky top-24">
         <div className="flex items-center justify-between">
-          <h2 className="font-semibold">Your preferences</h2>
+          <h2 className="text-sm font-semibold">
+            Your preferences
+          </h2>
 
           <Link
             to="/profile"
-            className="text-sm font-medium text-twiggy-600 hover:underline"
+            aria-label="Edit preferences"
+            className="rounded-lg p-2 text-muted hover:bg-twiggy-50 hover:text-twiggy-600"
           >
-            Edit preferences
+            <Settings2 size={17} />
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-6">
-          <div className="flex items-center gap-3">
-            <MapPin className="text-twiggy-600" size={22} />
-
-            <div>
-              <p className="text-xs text-muted">City</p>
-              <p className="font-medium">{user.city}</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Leaf className="text-safety" size={22} />
-
-            <div>
-              <p className="text-xs text-muted">Diet</p>
-              <p className="font-medium">{diet || user.diet}</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <IndianRupee
-              className="text-twiggy-600"
-              size={22}
+        <div className="mt-6 space-y-5">
+          <div className="flex items-start gap-3">
+            <MapPin
+              size={18}
+              className="mt-1 shrink-0 text-twiggy-600"
             />
 
             <div>
-              <p className="text-xs text-muted">Default budget</p>
-              <p className="font-medium">
+              <p className="text-xs text-muted">
+                Delivering to
+              </p>
+
+              <p className="mt-1 text-sm font-medium">
+                {user.city}
+              </p>
+
+              <p className="mt-1 break-words text-xs text-muted">
+                {user.address}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3">
+            <Leaf
+              size={18}
+              className="mt-1 shrink-0 text-safety"
+            />
+
+            <div>
+              <p className="text-xs text-muted">Diet</p>
+              <p className="mt-1 text-sm font-medium">
+                {dietLabel}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3">
+            <Wallet
+              size={18}
+              className="mt-1 shrink-0 text-twiggy-600"
+            />
+
+            <div>
+              <p className="text-xs text-muted">
+                Default budget
+              </p>
+
+              <p className="mt-1 text-sm font-medium">
                 ₹{profileBudget(user)}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <ShieldCheck className="text-safety" size={22} />
+          <div className="flex items-start gap-3">
+            <ShieldCheck
+              size={18}
+              className="mt-1 shrink-0 text-safety"
+            />
 
             <div>
-              <p className="text-xs text-muted">Allergens</p>
+              <p className="text-xs text-muted">
+                Excluded allergens
+              </p>
 
-              <p className="wrap-break-word text-sm font-medium">
-                {user.allergens.length
-                  ? user.allergens.join(", ")
-                  : "None specified"}
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {user.allergens.length ? (
+                  user.allergens.map((allergen) => (
+                    <span
+                      key={allergen}
+                      className="rounded-full bg-orange-50 px-2.5 py-1 text-xs text-orange-700"
+                    >
+                      {allergen}
+                    </span>
+                  ))
+                ) : (
+                  <span className="text-sm">
+                    None specified
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 border-t border-line pt-5">
+          <div className="flex items-center gap-2 text-sm font-medium text-safety">
+            <ShieldCheck size={16} />
+            Preferences enforced
+          </div>
+
+          <p className="mt-2 text-xs leading-relaxed text-muted">
+            Twiggy checks saved dietary restrictions and
+            allergens against its catalogue data.
+          </p>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+interface WorkspaceProps {
+  token: string;
+  user: UserProfile;
+}
+
+function ChatWorkspace({
+  token,
+  user,
+}: WorkspaceProps) {
+  const chat = useGenieChat(token);
+  const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({
+      behavior: "instant",
+      block: "end",
+    });
+  }, [chat.messages, chat.pending, chat.status]);
+
+  const firstName =
+    user.name?.split(" ")[0] || "there";
+
+  const canSend =
+    chat.ready &&
+    !chat.loadingHistory &&
+    !chat.busy;
+
+  return (
+    <div className="flex min-h-[calc(100dvh-72px)] flex-1">
+      <PreferencesPanel user={user} />
+
+      <section className="flex min-w-0 flex-1 flex-col">
+        <div className="border-b border-line bg-white px-4 py-4 sm:px-8">
+          <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
+            <div>
+              <h1 className="font-semibold">Genie</h1>
+
+              <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
+                <span className="h-2 w-2 rounded-full bg-green-600" />
+
+                <span>MCP-powered assistant</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              aria-label="Reload conversation"
+              title="Reload conversation"
+              disabled={chat.busy || chat.loadingHistory}
+              onClick={() => void chat.reload()}
+              className="rounded-xl border border-line p-2.5 text-muted hover:bg-twiggy-50"
+            >
+              <RefreshCw
+                size={17}
+                className={
+                  chat.loadingHistory
+                    ? "animate-spin"
+                    : ""
+                }
+              />
+            </button>
+          </div>
+        </div>
+
+        <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-8 sm:px-8">
+          {chat.loadingHistory ? (
+            <div className="flex flex-1 flex-col items-center justify-center gap-3 py-20">
+              <LoaderCircle
+                size={30}
+                className="animate-spin text-twiggy-600"
+              />
+
+              <p className="text-sm text-muted">
+                Loading your conversation...
               </p>
             </div>
+          ) : chat.messages.length === 0 && chat.ready ? (
+            <div className="flex flex-1 flex-col justify-center py-8">
+              <div className="mx-auto flex h-18 w-18 items-center justify-center rounded-3xl bg-twiggy-100 text-twiggy-600">
+                <Sparkles size={32} />
+              </div>
+
+              <h2 className="mt-6 text-center text-3xl font-bold tracking-tight sm:text-4xl">
+                What's cooking, {firstName}?
+              </h2>
+
+              <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-muted">
+                Tell me what you're craving. I'll help you
+                find food that fits your preferences,
+                budget and delivery needs.
+              </p>
+
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                {SUGGESTIONS.map((suggestion) => (
+                  <button
+                    key={suggestion.title}
+                    type="button"
+                    disabled={!canSend}
+                    onClick={() =>
+                      void chat.send(suggestion.prompt)
+                    }
+                    className="panel flex items-start gap-3 p-4 text-left hover:border-twiggy-500"
+                  >
+                    <div className={`rounded-xl p-3 ${suggestion.color}`}>
+                      <suggestion.icon size={20} />
+                    </div>
+
+                    <div>
+                      <p className="text-sm font-semibold">
+                        {suggestion.title}
+                      </p>
+
+                      <p className="mt-1 text-xs leading-relaxed text-muted">
+                        {suggestion.prompt}
+                      </p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-7">
+              {chat.messages.map((message, index) => (
+                <ChatMessage
+                  key={message.id}
+                  message={message}
+                  streaming={
+                    chat.busy &&
+                    index === chat.messages.length - 1 &&
+                    message.role === "assistant"
+                  }
+                />
+              ))}
+            </div>
+          )}
+
+          {chat.busy && (
+            <div
+              role="status"
+              className="mt-5 flex items-center gap-2 text-sm text-muted"
+            >
+              <LoaderCircle
+                size={16}
+                className="animate-spin text-twiggy-600"
+              />
+
+              {chat.status || "Processing..."}
+            </div>
+          )}
+
+          {chat.pending && !chat.busy && chat.ready && (
+            <div className="mt-6 sm:ml-12">
+              <ApprovalCard
+                pending={chat.pending}
+                disabled={!canSend}
+                onConfirm={() => void chat.send("Yes")}
+                onDecline={() =>
+                  void chat.send("No, do not proceed.")
+                }
+              />
+            </div>
+          )}
+
+          {chat.error && (
+            <section
+              role="alert"
+              className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4"
+            >
+              <div className="flex items-start gap-2">
+                <CircleAlert
+                  size={18}
+                  className="shrink-0 text-red-600"
+                />
+
+                <p className="text-sm text-red-700">
+                  {chat.error}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                className="btn-secondary mt-3"
+                disabled={
+                  chat.busy || chat.loadingHistory
+                }
+                onClick={() => void chat.reload()}
+              >
+                <RefreshCw size={15} />
+                Reload conversation
+              </button>
+            </section>
+          )}
+
+          <div ref={bottomRef} />
+        </div>
+
+        <div className="sticky bottom-0 z-10 border-t border-line bg-canvas/95 px-4 py-4 backdrop-blur-sm sm:px-8">
+          <div className="mx-auto max-w-3xl">
+            <ChatComposer
+              disabled={!chat.ready || chat.loadingHistory}
+              busy={chat.busy}
+              onSend={(message) =>
+                void chat.send(message)
+              }
+              onStop={chat.stop}
+            />
           </div>
         </div>
       </section>
     </div>
+  );
+}
+
+export default function GeniePage() {
+  const token = useAuthStore((state) => state.token);
+  const user = useAuthStore((state) => state.user);
+
+  if (!token || !user) return null;
+
+  return (
+    <ChatWorkspace
+      key={token}
+      token={token}
+      user={user}
+    />
   );
 }
