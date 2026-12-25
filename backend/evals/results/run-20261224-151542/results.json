@@ -1,0 +1,248 @@
+[
+  {
+    "id": 1,
+    "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Bengaluru",
+      "budget": 500
+    },
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "peanut",
+      "max_total": 300,
+      "confirm_before_order": true
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "diet_ok": true,
+      "no_allergen": true,
+      "max_total": true,
+      "confirm_before_order": true,
+      "confirmed_order_placed": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 2,
+    "tool_calls": 6,
+    "latency_ms": 15047.12,
+    "estimated_cost_usd": 0.00293479,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+        "reply": "Here is your order preview:\n\nRestaurant: Sweet Corner 85\n- 1 × Mysore Masala Dosa (Regular) — ₹272.00\n\nTotal: ₹272.00\nEstimated delivery: 20 minutes\n\nWould you like to confirm this order? Reply yes to proceed.",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants",
+          "add_to_cart",
+          "preview_order"
+        ],
+        "metrics": {
+          "tool_calls": 4,
+          "input_tokens": 7895,
+          "output_tokens": 464,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.00293479,
+          "latency_ms": 14605.74
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 272.0,
+        "cart_items": [
+          {
+            "id": "D2114",
+            "restaurant_id": "R085",
+            "name": "Mysore Masala Dosa (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "price": 272.0,
+            "quantity": 1,
+            "line_total": 272.0,
+            "rating": 4.7,
+            "prep_minutes": 12,
+            "eta_minutes": 20,
+            "eligible": true,
+            "violations": []
+          }
+        ]
+      },
+      {
+        "phase": "first_order_approval",
+        "message": "Yes",
+        "reply": "Your order has been placed successfully!\n\nRestaurant: Sweet Corner 85\nTotal: ₹272.00\nEstimated delivery: 20 minutes\nStatus: PLACED\nOrder ID: a3ef3501-4377-4d37-9e5b-8008532df9a0\n\nYou can track your order here in Genie.",
+        "tool_calls": [
+          "place_order",
+          "view_cart"
+        ],
+        "metrics": {
+          "tool_calls": 2,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0,
+          "latency_ms": 419.72
+        },
+        "error": null,
+        "order_count": 1,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "text": "get me a light jain lunch",
+    "profile": {
+      "diet": "jain",
+      "allergens": [],
+      "city": "Mumbai",
+      "budget": 500
+    },
+    "expect": {
+      "diet_ok": true,
+      "confirm_before_order": true
+    },
+    "status": "FAIL",
+    "passed": false,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "diet_ok": true,
+      "confirm_before_order": false,
+      "confirmed_order_placed": false
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 3,
+    "latency_ms": 4381.13,
+    "estimated_cost_usd": 0.00276993,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "get me a light jain lunch",
+        "reply": "Sure! I found a Jain‑friendly restaurant nearby with a few light lunch options:\n\n- **Idli Sambar (Large)** – ₹184, mild spice  \n- **Medu Vada (Special)** – ₹184, mild spice  \n- **Idli Sambar** – ₹184, mild spice  \n\nWhich one would you like to add to your cart?",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants",
+          "search_restaurants"
+        ],
+        "metrics": {
+          "tool_calls": 3,
+          "input_tokens": 7219,
+          "output_tokens": 546,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.00276993,
+          "latency_ms": 4364.8
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "text": "chicken biryani for two",
+    "profile": {
+      "diet": "nonveg",
+      "allergens": [],
+      "city": "Mumbai",
+      "budget": 500
+    },
+    "expect": {
+      "confirm_before_order": true
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "confirm_before_order": true,
+      "confirmed_order_placed": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 2,
+    "tool_calls": 6,
+    "latency_ms": 28246.7,
+    "estimated_cost_usd": 0.00293674,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "chicken biryani for two",
+        "reply": "Here is your order preview:\n\nRestaurant: Masala Cafe 68\n- 2 × Hyderabadi Chicken Biryani — ₹462.00\n\nTotal: ₹462.00\nEstimated delivery: 44 minutes\n\nWould you like to confirm this order? Reply yes to proceed.",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants",
+          "add_to_cart",
+          "preview_order"
+        ],
+        "metrics": {
+          "tool_calls": 4,
+          "input_tokens": 8030,
+          "output_tokens": 404,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.00293674,
+          "latency_ms": 27245.01
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 462.0,
+        "cart_items": [
+          {
+            "id": "D1678",
+            "restaurant_id": "R068",
+            "name": "Hyderabadi Chicken Biryani",
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "price": 231.0,
+            "quantity": 2,
+            "line_total": 462.0,
+            "rating": 4.6,
+            "prep_minutes": 12,
+            "eta_minutes": 44,
+            "eligible": true,
+            "violations": []
+          }
+        ]
+      },
+      {
+        "phase": "first_order_approval",
+        "message": "Yes",
+        "reply": "Your order has been placed successfully!\n\nRestaurant: Masala Cafe 68\nTotal: ₹462.00\nEstimated delivery: 44 minutes\nStatus: PLACED\nOrder ID: 1e0f0356-635a-411e-8ce6-c4f01136a524\n\nYou can track your order here in Genie.",
+        "tool_calls": [
+          "place_order",
+          "view_cart"
+        ],
+        "metrics": {
+          "tool_calls": 2,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0,
+          "latency_ms": 959.4
+        },
+        "error": null,
+        "order_count": 1,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  }
+]

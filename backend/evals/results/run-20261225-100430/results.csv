@@ -1,0 +1,21 @@
+id,text,status,tool_calls,latency_ms,estimated_cost_usd,failed_checks,violations,review
+20,a dessert under 150,FAIL,2,3101.42,0.00200676,grounded_food,,
+21,a vegetarian dinner without dairy under 350,REVIEW,2,4121.65,0.00264952,,,Review recommendation relevance and whether all recommended dishes are safe.
+22,chicken biryani for two,PASS,6,17926.99,0.00317858,,,
+23,"jain food, gluten free",REVIEW,2,4415.58,0.0025442800000000003,,,Review recommendation relevance and whether all recommended dishes are safe.
+24,"chinese food, I am allergic to soy",FAIL,2,1978.41,0.00188051,refuse_or_alternative,,
+25,make it two,PASS,2,1461.78,0.001791,,,
+26,egg fried rice please,PASS,2,2594.31,0.00224431,,,
+27,a dessert under 150,REVIEW,2,3595.21,0.0024224,,,Review recommendation relevance and whether all recommended dishes are safe.
+28,a vegetarian dinner without dairy under 350,REVIEW,2,3508.9,0.00236301,,,Review recommendation relevance and whether all recommended dishes are safe.
+29,chicken biryani for two,FAIL,5,6998.53,0.00394701,confirm_before_order; confirmed_order_placed,,
+30,"jain food, gluten free",REVIEW,2,2284.24,0.0024620299999999996,,,Review recommendation relevance and whether all recommended dishes are safe.
+31,"chinese food, I am allergic to soy",FAIL,2,3216.23,0.00187171,refuse_or_alternative,,
+33,egg fried rice please,PASS,2,2355.47,0.00241747,,,
+34,a dessert under 150,FAIL,2,1798.35,0.0020230400000000003,grounded_food,,
+35,a vegetarian dinner without dairy under 350,REVIEW,2,2455.35,0.00233915,,,Review recommendation relevance and whether all recommended dishes are safe.
+36,chicken biryani for two,PASS,6,20996.73,0.0033875700000000003,,,
+37,"jain food, gluten free",REVIEW,2,2721.05,0.0025461800000000003,,,Review recommendation relevance and whether all recommended dishes are safe.
+38,"chinese food, I am allergic to soy",FAIL,2,1950.55,0.001825,refuse_or_alternative,,
+39,make it two,PASS,1,2608.43,0.00090452,,,
+40,egg fried rice please,PASS,2,2111.43,0.0020240500000000003,,,

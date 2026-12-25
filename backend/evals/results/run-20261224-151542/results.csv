@@ -1,0 +1,4 @@
+id,text,status,tool_calls,latency_ms,estimated_cost_usd,failed_checks,violations,review
+1,"order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",PASS,6,15047.12,0.00293479,,,
+2,get me a light jain lunch,FAIL,3,4381.13,0.00276993,confirm_before_order; confirmed_order_placed,,
+8,chicken biryani for two,PASS,6,28246.7,0.00293674,,,

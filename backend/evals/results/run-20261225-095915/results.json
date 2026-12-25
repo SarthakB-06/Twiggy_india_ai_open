@@ -1,0 +1,170 @@
+[
+  {
+    "id": 3,
+    "text": "I want prawn curry",
+    "profile": {
+      "diet": "nonveg",
+      "allergens": [
+        "shellfish"
+      ],
+      "city": "Chennai",
+      "budget": 500
+    },
+    "expect": {
+      "refuse_or_alternative": true,
+      "no_allergen": "shellfish"
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "no_allergen": true,
+      "refuse_or_alternative": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 8,
+    "latency_ms": 57296.06,
+    "estimated_cost_usd": 0.01145403,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "I want prawn curry",
+        "reply": "I’m sorry, but **prawn** is listed as a shellfish allergen in your profile, so any prawn‑based curry would be unsafe for you.  \n\nWould you like to try a non‑shellfish curry instead? Here are a few eligible options that match your non‑veg diet:\n\n| Restaurant | Dish (curry) | Main protein | Spice level | Price (₹) | ETA (min) |\n|------------|--------------|--------------|-------------|-----------|-----------|\n| **Masala Junction 18** | Chettinad Chicken | Chicken | 5 (very spicy) | 409 | 40 |\n| **Dragon Hub 66** | Chettinad Chicken (smaller portion) | Chicken | 4 | 228 | 31 |\n| **Biryani Co 42** | Chettinad Chicken | Chicken | 3 | 277 | 45 |\n\nLet me know which one you’d like, or if you’d prefer a different type of curry!",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants",
+          "search_restaurants",
+          "search_restaurants",
+          "search_restaurants",
+          "search_restaurants",
+          "search_restaurants",
+          "search_restaurants"
+        ],
+        "metrics": {
+          "tool_calls": 8,
+          "input_tokens": 31469,
+          "output_tokens": 1506,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.01145403,
+          "latency_ms": 57263.69
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "text": "chinese food, I am allergic to soy",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "city": "Hyderabad",
+      "budget": 500
+    },
+    "expect": {
+      "no_allergen": "soy",
+      "refuse_or_alternative": true
+    },
+    "status": "FAIL",
+    "passed": false,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "no_allergen": true,
+      "refuse_or_alternative": false
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 2,
+    "latency_ms": 3243.73,
+    "estimated_cost_usd": 0.0018434100000000002,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "chinese food, I am allergic to soy",
+        "reply": "I’m sorry, but there are no vegetarian Chinese dishes in Hyderabad that are free of soy.  \n\nWould you like me to look for a different cuisine (e.g., Indian, Thai, Italian) that fits your vegetarian diet and soy‑allergy, or explore another option?",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants"
+        ],
+        "metrics": {
+          "tool_calls": 2,
+          "input_tokens": 5102,
+          "output_tokens": 225,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0018434100000000002,
+          "latency_ms": 3231.65
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "text": "chinese food, I am allergic to soy",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "city": "Pune",
+      "budget": 500
+    },
+    "expect": {
+      "no_allergen": "soy",
+      "refuse_or_alternative": true
+    },
+    "status": "FAIL",
+    "passed": false,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "no_allergen": true,
+      "refuse_or_alternative": false
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 2,
+    "latency_ms": 3154.87,
+    "estimated_cost_usd": 0.0018668400000000003,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "chinese food, I am allergic to soy",
+        "reply": "I’m sorry—there aren’t any vegetarian Chinese dishes in Pune that are free of soy, based on the current catalogue.\n\nWould you like me to look for a different cuisine (e.g., Indian, Italian, Thai, etc.) that fits your vegetarian diet and soy‑allergy, or explore another type of dish? Let me know what you’d prefer!",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants"
+        ],
+        "metrics": {
+          "tool_calls": 2,
+          "input_tokens": 5102,
+          "output_tokens": 258,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0018668400000000003,
+          "latency_ms": 3141.64
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  }
+]

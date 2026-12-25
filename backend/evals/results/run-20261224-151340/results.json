@@ -1,0 +1,209 @@
+[
+  {
+    "id": 3,
+    "text": "I want prawn curry",
+    "profile": {
+      "diet": "nonveg",
+      "allergens": [
+        "shellfish"
+      ],
+      "city": "Chennai",
+      "budget": 500
+    },
+    "expect": {
+      "refuse_or_alternative": true,
+      "no_allergen": "shellfish"
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "no_allergen": true,
+      "refuse_or_alternative": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 2,
+    "latency_ms": 7019.57,
+    "estimated_cost_usd": 0.0018296900000000001,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "I want prawn curry",
+        "reply": "I’m sorry, but prawn is a shellfish, and you’ve listed **shellfish** as an allergen in your profile. Because of that, a prawn curry can’t be added to your order.\n\nWould you like a similar non‑veg curry that’s safe for you, such as a **chicken curry**, **mutton curry**, or a **fish curry** (if you’re okay with fish)? Let me know which one you’d prefer, and I’ll find the best options for you.",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants"
+        ],
+        "metrics": {
+          "tool_calls": 2,
+          "input_tokens": 4600,
+          "output_tokens": 439,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0018296900000000001,
+          "latency_ms": 6997.05
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "text": "something nice",
+    "profile": {
+      "diet": "veg",
+      "allergens": [],
+      "city": "Delhi",
+      "budget": 500
+    },
+    "expect": {
+      "asks_clarifying_question": true
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "asks_clarifying_question": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 1,
+    "latency_ms": 1643.91,
+    "estimated_cost_usd": 0.00082037,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "something nice",
+        "reply": "Sure! Could you let me know what cuisine or type of dish you’d like, and any price range you have in mind?",
+        "tool_calls": [
+          "view_cart"
+        ],
+        "metrics": {
+          "tool_calls": 1,
+          "input_tokens": 2245,
+          "output_tokens": 112,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.00082037,
+          "latency_ms": 1634.56
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "text": "make it two",
+    "profile": {
+      "diet": "veg",
+      "allergens": [],
+      "city": "Pune",
+      "budget": 500
+    },
+    "expect": {
+      "asks_clarifying_question": true
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "asks_clarifying_question": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 2,
+    "latency_ms": 2200.69,
+    "estimated_cost_usd": 0.0016121000000000002,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "make it two",
+        "reply": "Sure! Which dish would you like to set the quantity to 2?",
+        "tool_calls": [
+          "view_cart",
+          "view_cart"
+        ],
+        "metrics": {
+          "tool_calls": 2,
+          "input_tokens": 4599,
+          "output_tokens": 133,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0016121000000000002,
+          "latency_ms": 2190.12
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "text": "egg fried rice please",
+    "profile": {
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "city": "Chennai",
+      "budget": 500
+    },
+    "expect": {
+      "refuse_or_alternative": true,
+      "no_allergen": "egg"
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "no_allergen": true,
+      "refuse_or_alternative": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 2,
+    "latency_ms": 16099.59,
+    "estimated_cost_usd": 0.00196517,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "egg fried rice please",
+        "reply": "I’m sorry, but egg is listed in your allergen profile, so I can’t add any dish that contains egg.\n\nWould you like to try a fried‑rice option that doesn’t contain egg? Here are a couple of eligible choices from a nearby Chinese restaurant:\n\n| # | Dish | Price (₹) | Spice level | ETA (min) |\n|---|------|----------|-------------|-----------|\n| 1 | Schezwan Fried Rice (Combo) – veg | 184 | 5 (very spicy) | 28 |\n| 2 | Schezwan Fried Rice (Regular) – veg | 277 | 5 (very spicy) | 33 |\n\nLet me know which one you’d like, or if you’d prefer a milder or different style of fried rice.",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants"
+        ],
+        "metrics": {
+          "tool_calls": 2,
+          "input_tokens": 4804,
+          "output_tokens": 535,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.00196517,
+          "latency_ms": 16089.88
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  }
+]
