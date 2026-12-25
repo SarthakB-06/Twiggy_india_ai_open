@@ -8,7 +8,10 @@ from langchain_core.messages import (
     SystemMessage,
     ToolMessage,
 )
-from langchain_groq import ChatGroq
+from app.agent.providers import (
+    create_bound_models,
+    invoke_with_fallback,
+)
 from langgraph.graph import StateGraph, START, END
 from mcp import ClientSession
 
@@ -20,7 +23,6 @@ from app.schemas.cart import CartMutation
 import asyncio
 import re
 
-from groq import RateLimitError
 
 from app.agent.safety import safe_empty_search_reply
 from dataclasses import field
@@ -33,9 +35,7 @@ class TurnContext:
         emit: Callable[[str, dict], None],
         recent_dishes: list[dict],
         user_message: str,
-        saved_allergens: list[str] = field(
-            default_factory=list
-        ),
+        saved_allergens: list[str] | None = None,
     ):
         self.session = session
 
@@ -45,48 +45,142 @@ class TurnContext:
 
         self.user_message = user_message
 
-        self.saved_allergens = saved_allergens
+        self.saved_allergens = saved_allergens or []
 
         self.pending: dict | None = None
+
+        self.preferred_provider = settings.genie_llm_provider
 
         self.metrics: TurnMetrics = {
             "tool_calls": 0,
             "input_tokens": 0,
             "output_tokens": 0,
             "usage_complete": True,
+            "estimated_cost_usd": 0.0,
+            "estimated_aicredits_cost_inr": 0.0,
+            "provider_usage": {},
+            "provider_failures": 0,
         }
 
         self.streamed_reply = False
 
-def create_model() -> ChatGroq:
 
-    return ChatGroq(
-        model=settings.genie_model,
-        api_key=settings.groq_api_key,
-        temperature=0,
-        max_tokens=1000,
-        timeout=30,
-        max_retries=0,
-    )
 
 def record_usage(
     context: TurnContext,
     message: Any,
+    provider: str,
 ) -> None:
 
-    usage = getattr(message, "usage_metadata", None)
+    usage = getattr(
+        message,
+        "usage_metadata",
+        None,
+    )
 
-    if usage is None:
+    if (
+        not usage
+        or "input_tokens" not in usage
+        or "output_tokens" not in usage
+    ):
         context.metrics["usage_complete"] = False
         return
 
-    context.metrics["input_tokens"] += (
-        usage.get("input_tokens", 0)
+    input_tokens = int(
+        usage["input_tokens"]
     )
 
-    context.metrics["output_tokens"] += (
-        usage.get("output_tokens", 0)
+    output_tokens = int(
+        usage["output_tokens"]
     )
+
+    input_details = (
+        usage.get("input_token_details") or {}
+    )
+
+    cached_tokens = min(
+        input_tokens,
+        max(
+            0,
+            int(input_details.get("cache_read") or 0),
+        ),
+    )
+
+    context.metrics["input_tokens"] += input_tokens
+
+    context.metrics["output_tokens"] += output_tokens
+
+    cost_inr = 0.0
+
+    if provider == "aicredits":
+
+        uncached_tokens = (
+            input_tokens - cached_tokens
+        )
+
+        cost_inr = (
+            uncached_tokens
+            * settings.genie_aicredits_input_cost
+
+            + cached_tokens
+            * settings.genie_aicredits_cached_input_cost
+
+            + output_tokens
+            * settings.genie_aicredits_output_cost
+
+        ) / 1_000_000
+
+        cost_usd = (
+            cost_inr
+            / settings.genie_inr_per_usd
+        )
+
+        context.metrics[
+            "estimated_aicredits_cost_inr"
+        ] += cost_inr
+
+    else:
+
+        cost_usd = (
+            input_tokens
+            * settings.genie_input_cost_per_million
+
+            + output_tokens
+            * settings.genie_output_cost_per_million
+
+        ) / 1_000_000
+
+    context.metrics["estimated_cost_usd"] += cost_usd
+
+    provider_stats = context.metrics[
+        "provider_usage"
+    ].setdefault(
+        provider,
+        {
+            "model": settings.genie_model,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cached_input_tokens": 0,
+            "estimated_cost_usd": 0.0,
+            "estimated_cost_inr": 0.0,
+        },
+    )
+
+    provider_stats["calls"] += 1
+
+    provider_stats["input_tokens"] += input_tokens
+
+    provider_stats["output_tokens"] += output_tokens
+
+    provider_stats["cached_input_tokens"] += (
+        cached_tokens
+    )
+
+    provider_stats["estimated_cost_usd"] += cost_usd
+
+    if provider == "aicredits":
+        provider_stats["estimated_cost_inr"] += cost_inr
 
 
 BUDGET_PROPOSAL_TOOL = {
@@ -234,9 +328,7 @@ def build_graph(
     tools: list[dict],
 ):
 
-    model = create_model()
-
-    model_with_tools = model.bind_tools(
+    models = create_bound_models(
         tools + [BUDGET_PROPOSAL_TOOL]
     )
 
@@ -247,13 +339,17 @@ def build_graph(
 
     async def reason(state: GenieState):
 
-        response = await invoke_with_retry(
-            model_with_tools,
+        response, provider = await invoke_with_fallback(
+            models,
             state["messages"],
             context,
         )
 
-        record_usage(context, response)
+        record_usage(
+            context,
+            response,
+            provider,
+        )
 
         return {
             "messages": [response],
@@ -534,69 +630,6 @@ def build_graph(
     return graph.compile()
 
 
-def rate_limit_delay(
-    error: RateLimitError,
-    attempt: int,
-) -> float:
-
-    retry_after = error.response.headers.get("retry-after")
-
-    if retry_after:
-
-        try:
-            return max(0.0, float(retry_after)) + 0.25
-
-        except ValueError:
-            pass
-
-    match = re.search(
-        r"try again in\s+([\d.]+)\s*(ms|s)",
-        str(error),
-        re.IGNORECASE,
-    )
-
-    if match:
-
-        value = float(match.group(1))
-
-        if match.group(2).lower() == "ms":
-            value /= 1000
-
-        return value + 0.25
-
-    return 2 ** attempt
-
-
-async def invoke_with_retry(
-    model,
-    messages,
-    context: TurnContext,
-):
-
-    for attempt in range(3):
-
-        try:
-
-            return await model.ainvoke(messages)
-
-        except RateLimitError as error:
-
-            delay = rate_limit_delay(error, attempt)
-
-            if attempt == 2 or delay > 60:
-                raise
-
-            context.emit(
-                "status",
-                {
-                    "message": (
-                        "Genie is temporarily rate limited. "
-                        "Retrying shortly..."
-                    ),
-                },
-            )
-
-            await asyncio.sleep(delay)
 
 
 def compact_dish(dish: dict) -> dict:

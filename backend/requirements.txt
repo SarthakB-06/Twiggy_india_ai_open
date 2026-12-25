@@ -23,6 +23,7 @@ httpx>=0.28,<1
 # Agent
 langgraph>=1,<2
 langchain-groq>=0.3,<2
+langchain-openai===1.8.11
 
 # Windows-specific dependency
 pywin32>=306; sys_platform == "win32"

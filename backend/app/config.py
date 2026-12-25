@@ -76,6 +76,35 @@ class Settings(BaseSettings):
 
     genie_output_cost_per_million: float = 0.71
 
+    genie_llm_provider: Literal["aicredits", "groq"] = "groq"
+
+    aicredits_api_key: SecretStr | None = None
+
+    aicredits_base_url: str = "https://api.aicredits.in/v1"
+
+    genie_enable_fallback: bool = True
+
+    # AICredits pricing in INR per million tokens.
+    genie_aicredits_input_cost: float = Field(
+        default=8.78,
+        ge=0,
+    )
+
+    genie_aicredits_cached_input_cost: float = Field(
+        default=2.93,
+        ge=0,
+    )
+
+    genie_aicredits_output_cost: float = Field(
+        default=35.12,
+        ge=0,
+    )
+
+    # Fixed reporting conversion, not a live exchange rate.
+    genie_inr_per_usd: float = Field(
+        default=90.0,
+        gt=0,
+    )
 
 @lru_cache
 def get_settings() -> Settings:

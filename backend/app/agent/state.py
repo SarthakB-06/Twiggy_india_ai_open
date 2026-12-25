@@ -1,10 +1,12 @@
 """Agent state definitions."""
-from typing import TypedDict
+from typing import TypedDict, NotRequired
 
 from langgraph.graph import MessagesState
 
 
 import re
+
+
 
 AFFIRMATIVE_MESSAGES = {
     "yes",
@@ -44,9 +46,14 @@ class GenieState(MessagesState):
 
 class TurnMetrics(TypedDict):
     tool_calls: int
-
     input_tokens: int
-
     output_tokens: int
-
     usage_complete: bool
+
+    estimated_cost_usd: NotRequired[float]
+
+    estimated_aicredits_cost_inr: NotRequired[float]
+
+    provider_usage: NotRequired[dict]
+
+    provider_failures: NotRequired[int]

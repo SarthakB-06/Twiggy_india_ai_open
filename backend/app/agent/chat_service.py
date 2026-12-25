@@ -345,12 +345,10 @@ async def run_turn(
 
             usage = context.metrics
 
-            estimated_cost = (
-                usage["input_tokens"]
-                * settings.genie_input_cost_per_million
-                + usage["output_tokens"]
-                * settings.genie_output_cost_per_million
-            ) / 1_000_000
+            estimated_cost = round(
+                usage.get("estimated_cost_usd", 0.0),
+                8,
+            )
 
             emit(
                 "done",
