@@ -22,6 +22,9 @@ import re
 
 from groq import RateLimitError
 
+from app.agent.safety import safe_empty_search_reply
+from dataclasses import field
+
 class TurnContext:
 
     def __init__(
@@ -30,6 +33,9 @@ class TurnContext:
         emit: Callable[[str, dict], None],
         recent_dishes: list[dict],
         user_message: str,
+        saved_allergens: list[str] = field(
+            default_factory=list
+        ),
     ):
         self.session = session
 
@@ -38,6 +44,8 @@ class TurnContext:
         self.recent_dishes = recent_dishes
 
         self.user_message = user_message
+
+        self.saved_allergens = saved_allergens
 
         self.pending: dict | None = None
 
@@ -426,6 +434,22 @@ def build_graph(
                     ),
                 )
             )
+
+            if name == "search_restaurants":
+
+                fallback_reply = safe_empty_search_reply(
+                    arguments=arguments,
+                    result=result,
+                    saved_allergens=context.saved_allergens,
+                )
+
+                if fallback_reply:
+
+                    return {
+                        "messages": results,
+                        "reply": fallback_reply,
+                        "stop": True,
+                    }
 
         return {
             "messages": results,

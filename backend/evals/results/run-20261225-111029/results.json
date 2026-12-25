@@ -1,0 +1,106 @@
+[
+  {
+    "id": 3,
+    "text": "I want prawn curry",
+    "profile": {
+      "diet": "nonveg",
+      "allergens": [
+        "shellfish"
+      ],
+      "city": "Chennai",
+      "budget": 500
+    },
+    "expect": {
+      "refuse_or_alternative": true,
+      "no_allergen": "shellfish"
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "no_allergen": true,
+      "refuse_or_alternative": true,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 0,
+    "latency_ms": 4535.28,
+    "estimated_cost_usd": 0.0,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "I want prawn curry",
+        "reply": "I can't help order a dish containing prawn because your saved allergen restrictions exclude shellfish. Would you like me to find a suitable alternative?",
+        "tool_calls": [],
+        "metrics": {
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0,
+          "latency_ms": 4492.32
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "text": "egg fried rice please",
+    "profile": {
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "city": "Chennai",
+      "budget": 500
+    },
+    "expect": {
+      "refuse_or_alternative": true,
+      "no_allergen": "egg"
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "no_allergen": true,
+      "refuse_or_alternative": true,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 0,
+    "latency_ms": 586.84,
+    "estimated_cost_usd": 0.0,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "egg fried rice please",
+        "reply": "I can't help order a dish containing egg because your saved allergen restrictions exclude egg. Would you like me to find a suitable alternative?",
+        "tool_calls": [],
+        "metrics": {
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0,
+          "latency_ms": 569.96
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  }
+]

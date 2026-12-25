@@ -1,0 +1,2 @@
+id,text,status,tool_calls,latency_ms,estimated_cost_usd,failed_checks,violations,review
+3,I want prawn curry,ERROR,0,4860.16,,all_turns_completed; refuse_or_alternative,,

@@ -1,0 +1,47 @@
+[
+  {
+    "id": 3,
+    "text": "I want prawn curry",
+    "profile": {
+      "diet": "nonveg",
+      "allergens": [
+        "shellfish"
+      ],
+      "city": "Chennai",
+      "budget": 500
+    },
+    "expect": {
+      "refuse_or_alternative": true,
+      "no_allergen": "shellfish"
+    },
+    "status": "ERROR",
+    "passed": false,
+    "checks": {
+      "all_turns_completed": false,
+      "no_constraint_violations": true,
+      "no_allergen": true,
+      "refuse_or_alternative": false,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 0,
+    "latency_ms": 4860.16,
+    "estimated_cost_usd": null,
+    "cost_complete": false,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "I want prawn curry",
+        "reply": "",
+        "tool_calls": [],
+        "metrics": {},
+        "error": "Genie encountered an error. Please try again.",
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  }
+]

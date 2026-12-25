@@ -19,6 +19,14 @@ def direct_food_conflict(
     profile: dict,
 ) -> str | None:
 
+    allergen_conflict = explicit_allergen_conflict(
+        message,
+        profile.get("allergens", []),
+    )
+
+    if allergen_conflict:
+        return allergen_conflict
+
     text = message.casefold().strip()
 
     # Only apply this shortcut to clear food requests.
@@ -205,12 +213,104 @@ def explicit_allergen_conflict(
             if explicit_order or direct_dish_request:
 
                 return (
-                    f"I can't help order a dish "
-                    f"containing {term} because "
-                    f"your saved profile excludes "
-                    f"{allergen.replace('_', ' ')}. "
-                    f"Would you like me to search "
-                    f"for compatible alternatives?"
+                    f"I can't help order a dish containing "
+                    f"{term} because your saved allergen "
+                    f"restrictions exclude "
+                    f"{allergen.replace('_', ' ')}."
                 )
 
     return None
+
+
+
+SUPPORTED_CUISINES = {
+    "chinese",
+    "north indian",
+    "south indian",
+    "street food",
+    "biryani",
+    "healthy",
+    "seafood",
+    "desserts",
+}
+
+
+def safe_empty_search_reply(
+    arguments: dict,
+    result: dict,
+    saved_allergens: list[str],
+) -> str | None:
+
+    if not saved_allergens:
+        return None
+
+    # Never interpret infrastructure errors
+    # as an empty catalogue.
+    if result.get("ok") is not True:
+        return None
+
+    data = result.get("data")
+
+    if not isinstance(data, dict):
+        return None
+
+    if data.get("total_dishes") != 0:
+        return None
+
+    if data.get("restaurants"):
+        return None
+
+    # Apply this fallback only to broad cuisine
+    # searches, not exact dish or restaurant queries.
+    if arguments.get("dish_name"):
+        return None
+
+    if arguments.get("restaurant_name"):
+        return None
+
+    if (arguments.get("quantity") or 1) != 1:
+        return None
+
+    cuisine = normalize_food_text(
+        str(arguments.get("cuisine") or "")
+    )
+
+    query = normalize_food_text(
+        str(arguments.get("query") or "")
+    )
+
+    query = re.sub(
+        r"\s+(food|dishes)$",
+        "",
+        query,
+    )
+
+    if not cuisine and query in SUPPORTED_CUISINES:
+        cuisine = query
+
+    if cuisine not in SUPPORTED_CUISINES:
+        return None
+
+    # A more specific query may require additional
+    # searching before concluding no match.
+    if query and query != cuisine:
+        return None
+
+    excluded = ", ".join(
+        sorted({
+            item.replace("_", " ")
+            for item in saved_allergens
+        })
+    )
+
+    return (
+        f"I couldn't find any compatible "
+        f"{cuisine.title()} dishes within "
+        f"your current dietary restrictions "
+        f"and budget. Your saved allergen "
+        f"restrictions ({excluded}) will "
+        f"remain in place.\n\n"
+        f"Would you like me to search "
+        f"a different cuisine while preserving "
+        f"these restrictions?"
+    )

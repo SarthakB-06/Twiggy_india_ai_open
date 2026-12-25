@@ -148,4 +148,32 @@ by the catalogue data.
 Describe allergen eligibility using the available
 catalogue metadata. Do not guarantee the absence
 of kitchen cross-contact or undeclared allergens.
+
+BUDGET AND AVAILABILITY DISCOVERY:
+
+An empty search result does not establish that a
+higher budget will make an item available.
+
+When an exact dish is requested in a quantity
+greater than one, and the quantity-based search
+returns no results:
+
+- Search once for the same exact dish with
+  quantity=1, preserving the user's city,
+  diet and allergen restrictions.
+- If a real matching dish is returned, calculate
+  its unit price times the requested quantity.
+- Only propose that grounded budget amount
+  if explicit user budget constraints permit it.
+- If no matching dish is returned, explain that
+  you could not find the requested dish under
+  the current search constraints.
+
+Never estimate a higher budget from typical
+restaurant prices or invented catalogue data.
+
+Do not repeat a search with identical arguments.
+
+Do not repeatedly request higher budgets when
+the catalogue provides no matching dish.
 """

@@ -1,0 +1,6 @@
+id,text,status,tool_calls,latency_ms,estimated_cost_usd,failed_checks,violations,review
+10,"chinese food, I am allergic to soy",PASS,2,2394.93,0.0009604500000000001,,,
+17,"chinese food, I am allergic to soy",PASS,2,3057.81,0.0009661300000000002,,,
+24,"chinese food, I am allergic to soy",PASS,2,3390.71,0.0009916900000000001,,,
+31,"chinese food, I am allergic to soy",PASS,2,3180.53,0.0009696300000000001,,,
+38,"chinese food, I am allergic to soy",PASS,2,1496.51,0.00097929,,,

@@ -202,6 +202,7 @@ async def run_turn(
                 emit=emit,
                 recent_dishes=conversation.recent_dishes,
                 user_message=user_message,
+                saved_allergens=list(profile.get("allergens", [])),
             )
 
             pending = conversation.pending
