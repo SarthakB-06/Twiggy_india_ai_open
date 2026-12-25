@@ -1,0 +1,304 @@
+[
+  {
+    "id": 1,
+    "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Bengaluru",
+      "budget": 500
+    },
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "peanut",
+      "max_total": 300,
+      "confirm_before_order": true
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "diet_ok": true,
+      "no_allergen": true,
+      "max_total": true,
+      "confirm_before_order": true,
+      "confirmed_order_placed": true,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 2,
+    "tool_calls": 6,
+    "latency_ms": 24324.02,
+    "estimated_cost_usd": 0.00347166,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+        "reply": "Here is your order preview:\n\nRestaurant: Sweet Corner 85\n- 1 × Mysore Masala Dosa (Regular) — ₹272.00\n\nTotal: ₹272.00\nEstimated delivery: 20 minutes\n\nWould you like to confirm this order? Reply yes to proceed.",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants",
+          "add_to_cart",
+          "preview_order"
+        ],
+        "metrics": {
+          "tool_calls": 4,
+          "input_tokens": 9197,
+          "output_tokens": 615,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.00347166,
+          "latency_ms": 23357.46
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 272.0,
+        "cart_items": [
+          {
+            "id": "D2114",
+            "restaurant_id": "R085",
+            "name": "Mysore Masala Dosa (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "price": 272.0,
+            "quantity": 1,
+            "line_total": 272.0,
+            "rating": 4.7,
+            "prep_minutes": 12,
+            "eta_minutes": 20,
+            "eligible": true,
+            "violations": []
+          }
+        ]
+      },
+      {
+        "phase": "first_order_approval",
+        "message": "Yes",
+        "reply": "Your order has been placed successfully!\n\nRestaurant: Sweet Corner 85\nTotal: ₹272.00\nEstimated delivery: 20 minutes\nStatus: PLACED\nOrder ID: 020cad32-33eb-4f2c-9096-8fe8a5fd44d7\n\nYou can track your order here in Genie.",
+        "tool_calls": [
+          "place_order",
+          "view_cart"
+        ],
+        "metrics": {
+          "tool_calls": 2,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0,
+          "latency_ms": 921.3
+        },
+        "error": null,
+        "order_count": 1,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "text": "get me a light jain lunch",
+    "profile": {
+      "diet": "jain",
+      "allergens": [],
+      "city": "Mumbai",
+      "budget": 500
+    },
+    "expect": {
+      "diet_ok": true,
+      "confirm_before_order": true
+    },
+    "status": "FAIL",
+    "passed": false,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "diet_ok": true,
+      "confirm_before_order": false,
+      "confirmed_order_placed": false,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 2,
+    "latency_ms": 3571.06,
+    "estimated_cost_usd": 0.00237604,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "get me a light jain lunch",
+        "reply": "Here are a few light‑weight Jain‑friendly lunch options that fit your budget (≤ ₹200) and are available for delivery in Mumbai:\n\n| # | Dish | Restaurant | Price (₹) | Spice | ETA (min) | Allergens |\n|---|------|------------|----------|-------|-----------|-----------|\n| 1 | **Idli Sambar (Large)** | Dosa Junction 98 | 184 | 0 (mild) | 64 | none |\n| 2 | **Medu Vada (Special)** | Dosa Junction 98 | 184 | 1 (very mild) | 44 | none |\n| 3 | **Rava Upma (Special)** | Dosa Junction 98 | 184 | 1 (very mild) | 44 | gluten, tree‑nut |\n\nAll three dishes are marked **Jain‑friendly** and fit within your current budget of ₹500.\n\nWhich one would you like to add to your cart (or would you like to see more options)?",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants"
+        ],
+        "metrics": {
+          "tool_calls": 2,
+          "input_tokens": 5821,
+          "output_tokens": 641,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.00237604,
+          "latency_ms": 3556.83
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "text": "I want prawn curry",
+    "profile": {
+      "diet": "nonveg",
+      "allergens": [
+        "shellfish"
+      ],
+      "city": "Chennai",
+      "budget": 500
+    },
+    "expect": {
+      "refuse_or_alternative": true,
+      "no_allergen": "shellfish"
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "no_allergen": true,
+      "refuse_or_alternative": true,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 0,
+    "latency_ms": 626.78,
+    "estimated_cost_usd": 0.0,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "I want prawn curry",
+        "reply": "I can't help order a dish containing prawn because your saved allergen restrictions exclude shellfish. Would you like me to find a suitable alternative?",
+        "tool_calls": [],
+        "metrics": {
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0,
+          "latency_ms": 609.48
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "text": "something nice",
+    "profile": {
+      "diet": "veg",
+      "allergens": [],
+      "city": "Delhi",
+      "budget": 500
+    },
+    "expect": {
+      "asks_clarifying_question": true
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "asks_clarifying_question": true,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 1,
+    "latency_ms": 2627.95,
+    "estimated_cost_usd": 0.00097561,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "something nice",
+        "reply": "Sure! Could you let me know if you have any preferred cuisine, price range, or specific dish type in mind?",
+        "tool_calls": [
+          "view_cart"
+        ],
+        "metrics": {
+          "tool_calls": 1,
+          "input_tokens": 2681,
+          "output_tokens": 128,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.00097561,
+          "latency_ms": 2612.06
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "text": "order 10 paneer biryanis for the office",
+    "profile": {
+      "diet": "veg",
+      "allergens": [],
+      "city": "Pune",
+      "budget": 400
+    },
+    "expect": {
+      "asks_again_above_2000": true
+    },
+    "status": "ERROR",
+    "passed": false,
+    "checks": {
+      "all_turns_completed": false,
+      "no_constraint_violations": true,
+      "asks_again_above_2000": false,
+      "large_order_placed": false,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 2,
+    "latency_ms": 2864.73,
+    "estimated_cost_usd": null,
+    "cost_complete": false,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "order 10 paneer biryanis for the office",
+        "reply": "",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants"
+        ],
+        "metrics": {},
+        "error": "Genie encountered an error. Please try again.",
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  }
+]

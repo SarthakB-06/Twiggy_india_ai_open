@@ -1,17 +1,28 @@
-# Backend dependencies will be added here.
+# Web framework
 fastapi>=0.115,<1
 uvicorn[standard]>=0.34,<1
+
+# Database
 sqlalchemy[asyncio]>=2.0,<2.1
 asyncpg>=0.30,<1
+alembic>=1.14,<2
+
+# Configuration and validation
 pydantic>=2.10,<3
 pydantic-settings>=2.7,<3
-alembic>=1.14,<2
+email-validator>=2.2,<3
+
+# Authentication
 PyJWT>=2.10,<3
 pwdlib[argon2]>=0.2,<1
-email-validator>=2.2,<3
+
+# MCP
 mcp>=1.28.1,<2
 httpx>=0.28,<1
-pywin32>=306
+
+# Agent
 langgraph>=1,<2
 langchain-groq>=0.3,<2
-asyncpg>=0.30,<1
+
+# Windows-specific dependency
+pywin32>=306; sys_platform == "win32"
