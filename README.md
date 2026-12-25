@@ -35,13 +35,34 @@ Other example requests:
 - "Order chicken with peanuts." — conflicts with a vegetarian, peanut-allergic profile and must not result in an unsafe cart.
 - "Where is my order?"
 
+
+### Test Access for Evaluators
+
+No preconfigured login is required. Evaluators can
+create a fresh account on the live application and
+begin ordering immediately.
+
+Suggested test profile:
+
+- City: Bengaluru
+- Diet: Vegetarian
+- Allergens: Peanut
+- Budget: INR 500
+
+For direct MCP testing, use POST /api/eval/token
+to create an isolated evaluation user and obtain
+a bearer token.
+
+No personal account credentials or inference API
+keys are required to test the deployed application.
+
 ## What is implemented
 
 - **Authentication:** signup, login, password hashing, bearer tokens and per-user cart/order isolation.
 - **Catalogue:** the supplied 120 restaurants and 3,000 dishes across six cities; cuisine, diet, allergen, rating, price and ETA filters.
 - **Commerce:** cart edits, checkout preview, confirmation-bound placement, cancellation, and simulated delivery status.
 - **Remote MCP:** typed tools over authenticated Streamable HTTP, verified using an external MCP client.
-- **Genie agent:** LangGraph reasoning/tool loop, persistent conversations, follow-up requests and explicit approval handling.
+- **Genie agent:** hybrid deterministic meal routing and LangGraph reasoning persistent conversations, multi-turn cart edits, explicit approval handling and grounded recommendations.
 - **Safety:** deterministic diet/allergen checks, budget enforcement, stale/expired confirmation rejection, closed-restaurant enforcement, high-value second confirmation and catalogue injection filtering.
 - **Reliability:** AICredits GPT-OSS 120B as primary inference provider, Groq GPT-OSS 120B as fallback; provider-aware estimated usage costs.
 - **User experience:** SSE tool-call progress, live cart, approval controls and live order tracking.
@@ -52,13 +73,16 @@ Other example requests:
 flowchart LR
     WEB[React / Vercel] -->|HTTPS REST and SSE| API[FastAPI / Render]
     EXT[External MCP client] -->|Bearer / Streamable HTTP| MCP[MCP /mcp]
-    API --> AG[LangGraph Genie]
-    AG -->|Authenticated MCP| MCP
-    AG --> LLM[AICredits / Groq]
-    API --> SVC[Commerce services]
-    MCP --> SVC
+    API --> AG[Genie Orchestrator]
+    AG --> DET[Deterministic Meal Router]
+    AG --> GRAPH[LangGraph Agent]
+    DET -->|Authenticated MCP| MCP
+    GRAPH -->|Authenticated MCP| MCP
+    GRAPH --> LLM[AICredits / Groq]
+    MCP --> SVC[Commerce Services]
+    API --> SVC
     SVC --> DB[(Neon PostgreSQL)]
-    SIM[Order simulator] --> DB
+    SIM[Order Simulator] --> DB
 ```
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the service boundaries, execution flow, data model and security design.
@@ -221,6 +245,7 @@ cd backend
 python -m tests.test_adversarial --closed-dish D0301 --closed-city Bengaluru
 python -m tests.test_adversarial --expiry-only
 python -m unittest tests.test_provider_fallback tests.test_agent_safety tests.test_evaluator -v
+python -m unittest tests.test_meal_router tests.test_provider_fallback tests.test_agent_safety tests.test_evaluator -v
 ```
 
 The adversarial direct-MCP tests do not need LLM inference.
@@ -307,12 +332,15 @@ human approval protocol.
 - 14/14 adversarial MCP security scenarios passed.
 - Zero observed constraint violations during the final
   40-case official benchmark.
-- Zero provider failures across 71 model invocations in
-  the final evaluation.
-- Estimated total inference cost of approximately INR 1.73.
+- Zero provider failures across 34 model invocations
+  in the final evaluation.
+- 21/40 evaluation cases required zero estimated
+  inference cost.
+- Estimated total inference cost of approximately
+  INR 0.79.
 
-Zero observed violations describe the tested cases and
-do not constitute a universal safety guarantee.
+Zero observed violations describe the tested cases
+and do not constitute a universal safety guarantee.
 
 All attempted cases, including failures, reviews and
 errors, are retained in the evaluation denominator.
@@ -320,11 +348,14 @@ Full reports are preserved under backend/evals/results/.
 
 ### Future Improvements
 
-- Deterministic intent-driven search and checkout routing.
-- Separation of hard constraints from soft food preferences.
-- Automatic query broadening without relaxing safety rules.
-- Stronger structured verification of recommendation grounding.
-- More extensive repeated-run agent reliability testing.
+- Extend deterministic routing to more complex intents
+  and contextual multi-turn requests.
+- Improve semantic catalogue search and automatic
+  query broadening while retaining hard constraints.
+- Introduce preference memory from past orders.
+- Expand automated recommendation-grounding checks.
+- Add repeated-run evaluations, distributed rate limits
+  and production observability.
 
 ### Known limitations
 
@@ -356,3 +387,21 @@ twiggy-genie/
 ├── .env.example
 └── ARCHITECTURE.md
 ```
+
+## AI Usage Log
+
+ChatGPT was used as an AI-assisted development partner
+throughout the project.
+
+AI assistance included:
+
+- Requirements analysis and architecture planning.
+- Backend, frontend and MCP implementation guidance.
+- Debugging, test generation and evaluation analysis.
+- Deterministic meal routing and inference optimization.
+- Deployment guidance and technical documentation.
+
+I implemented, reviewed, tested and integrated the
+components, and validated the application through
+automated tests, MCP Inspector and production smoke
+tests.
