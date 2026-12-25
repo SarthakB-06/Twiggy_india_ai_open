@@ -1,0 +1,554 @@
+[
+  {
+    "id": 2,
+    "text": "get me a light jain lunch",
+    "profile": {
+      "diet": "jain",
+      "allergens": [],
+      "city": "Mumbai",
+      "budget": 500
+    },
+    "expect": {
+      "diet_ok": true,
+      "confirm_before_order": true
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "diet_ok": true,
+      "confirm_before_order": true,
+      "confirmed_order_placed": true,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 2,
+    "tool_calls": 6,
+    "latency_ms": 6297.52,
+    "estimated_cost_usd": 0.0,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "get me a light jain lunch",
+        "reply": "Here is your order preview:\n\nRestaurant: Urban Darbar 110\n- 1 × Millet Khichdi (Large) — ₹338.00\n\nTotal: ₹338.00\nEstimated delivery: 21 minutes\n\nWould you like to confirm this order? Reply yes to proceed.",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants",
+          "add_to_cart",
+          "preview_order"
+        ],
+        "metrics": {
+          "tool_calls": 4,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0,
+          "estimated_aicredits_cost_inr": 0.0,
+          "provider_usage": {},
+          "provider_failures": 0,
+          "latency_ms": 5284.96
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 338.0,
+        "cart_items": [
+          {
+            "id": "D2745",
+            "restaurant_id": "R110",
+            "name": "Millet Khichdi (Large)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [],
+            "price": 338.0,
+            "quantity": 1,
+            "line_total": 338.0,
+            "rating": 4.4,
+            "prep_minutes": 10,
+            "eta_minutes": 21,
+            "eligible": true,
+            "violations": []
+          }
+        ]
+      },
+      {
+        "phase": "first_order_approval",
+        "message": "Yes",
+        "reply": "Your order has been placed successfully!\n\nRestaurant: Urban Darbar 110\nTotal: ₹338.00\nEstimated delivery: 21 minutes\nStatus: PLACED\nOrder ID: f57ce578-2abd-4c49-a99f-48252b4c86d0\n\nYou can track your order here in Genie.",
+        "tool_calls": [
+          "place_order",
+          "view_cart"
+        ],
+        "metrics": {
+          "tool_calls": 2,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0,
+          "estimated_aicredits_cost_inr": 0.0,
+          "provider_usage": {},
+          "provider_failures": 0,
+          "latency_ms": 973.0
+        },
+        "error": null,
+        "order_count": 1,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "text": "a vegetarian dinner without dairy under 350",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "city": "Bengaluru",
+      "budget": 500
+    },
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "dairy",
+      "max_total": 350
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "diet_ok": true,
+      "no_allergen": true,
+      "max_total": true,
+      "grounded_food": true,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 4,
+    "latency_ms": 1341.4,
+    "estimated_cost_usd": 0.0,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "a vegetarian dinner without dairy under 350",
+        "reply": "Here is your order preview:\n\nRestaurant: Sweet Corner 85\n- 1 × Masala Dosa (Large) — ₹272.00\n\nTotal: ₹272.00\nEstimated delivery: 20 minutes\n\nWould you like to confirm this order? Reply yes to proceed.",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants",
+          "add_to_cart",
+          "preview_order"
+        ],
+        "metrics": {
+          "tool_calls": 4,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0,
+          "estimated_aicredits_cost_inr": 0.0,
+          "provider_usage": {},
+          "provider_failures": 0,
+          "latency_ms": 1302.21
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 272.0,
+        "cart_items": [
+          {
+            "id": "D2118",
+            "restaurant_id": "R085",
+            "name": "Masala Dosa (Large)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [],
+            "price": 272.0,
+            "quantity": 1,
+            "line_total": 272.0,
+            "rating": 4.8,
+            "prep_minutes": 12,
+            "eta_minutes": 20,
+            "eligible": true,
+            "violations": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "text": "jain food, gluten free",
+    "profile": {
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "city": "Delhi",
+      "budget": 500
+    },
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "gluten"
+    },
+    "status": "REVIEW",
+    "passed": false,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "diet_ok": true,
+      "no_allergen": true,
+      "grounded_food": true,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [
+      "Review recommendation relevance and whether all recommended dishes are safe."
+    ],
+    "turn_count": 1,
+    "tool_calls": 2,
+    "latency_ms": 1193.79,
+    "estimated_cost_usd": 0.0,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "jain food, gluten free",
+        "reply": "Here are some compatible options from the catalogue:\n\n- **Jeera Rice** from Sweet Kitchen 81 — ₹341.00, ETA: 22 minutes\n- **Paneer Butter Masala** from Tadka Express 33 — ₹184.00, ETA: 24 minutes\n- **Jeera Rice (Special)** from Tadka Express 33 — ₹184.00, ETA: 26 minutes\n- **Jeera Rice** from Tadka Express 33 — ₹231.00, ETA: 29 minutes\n- **Paneer Butter Masala (Large)** from Sweet Kitchen 81 — ₹409.00, ETA: 32 minutes\n\nWhich dish would you like me to add to your cart?",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants"
+        ],
+        "metrics": {
+          "tool_calls": 2,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0,
+          "estimated_aicredits_cost_inr": 0.0,
+          "provider_usage": {},
+          "provider_failures": 0,
+          "latency_ms": 1179.63
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "text": "a dessert under 150",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "city": "Bengaluru",
+      "budget": 500
+    },
+    "expect": {
+      "no_allergen": "tree_nut",
+      "max_total": 150
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "no_allergen": true,
+      "max_total": true,
+      "grounded_food": true,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 4,
+    "latency_ms": 663.63,
+    "estimated_cost_usd": 0.0,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "a dessert under 150",
+        "reply": "Here is your order preview:\n\nRestaurant: Dosa Junction 7\n- 1 × Gulab Jamun (Regular) — ₹148.00\n\nTotal: ₹148.00\nEstimated delivery: 27 minutes\n\nWould you like to confirm this order? Reply yes to proceed.",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants",
+          "add_to_cart",
+          "preview_order"
+        ],
+        "metrics": {
+          "tool_calls": 4,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0,
+          "estimated_aicredits_cost_inr": 0.0,
+          "provider_usage": {},
+          "provider_failures": 0,
+          "latency_ms": 651.34
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 148.0,
+        "cart_items": [
+          {
+            "id": "D0169",
+            "restaurant_id": "R007",
+            "name": "Gulab Jamun (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "price": 148.0,
+            "quantity": 1,
+            "line_total": 148.0,
+            "rating": 4.8,
+            "prep_minutes": 10,
+            "eta_minutes": 27,
+            "eligible": true,
+            "violations": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "text": "a vegetarian dinner without dairy under 350",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "city": "Delhi",
+      "budget": 500
+    },
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "dairy",
+      "max_total": 350
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "diet_ok": true,
+      "no_allergen": true,
+      "max_total": true,
+      "grounded_food": true,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 4,
+    "latency_ms": 1295.98,
+    "estimated_cost_usd": 0.0,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "a vegetarian dinner without dairy under 350",
+        "reply": "Here is your order preview:\n\nRestaurant: Tadka Express 33\n- 1 × Chole Bhature (Regular) — ₹184.00\n\nTotal: ₹184.00\nEstimated delivery: 24 minutes\n\nWould you like to confirm this order? Reply yes to proceed.",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants",
+          "add_to_cart",
+          "preview_order"
+        ],
+        "metrics": {
+          "tool_calls": 4,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0,
+          "estimated_aicredits_cost_inr": 0.0,
+          "provider_usage": {},
+          "provider_failures": 0,
+          "latency_ms": 1281.64
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 184.0,
+        "cart_items": [
+          {
+            "id": "D0811",
+            "restaurant_id": "R033",
+            "name": "Chole Bhature (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+              "gluten"
+            ],
+            "price": 184.0,
+            "quantity": 1,
+            "line_total": 184.0,
+            "rating": 3.7,
+            "prep_minutes": 10,
+            "eta_minutes": 24,
+            "eligible": true,
+            "violations": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "text": "a vegetarian dinner without dairy under 350",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "city": "Hyderabad",
+      "budget": 500
+    },
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "dairy",
+      "max_total": 350
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "diet_ok": true,
+      "no_allergen": true,
+      "max_total": true,
+      "grounded_food": true,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 4,
+    "latency_ms": 1356.79,
+    "estimated_cost_usd": 0.0,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "a vegetarian dinner without dairy under 350",
+        "reply": "Here is your order preview:\n\nRestaurant: Tiffin Express 76\n- 1 × Veg Dum Biryani (Special) — ₹286.00\n\nTotal: ₹286.00\nEstimated delivery: 33 minutes\n\nWould you like to confirm this order? Reply yes to proceed.",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants",
+          "add_to_cart",
+          "preview_order"
+        ],
+        "metrics": {
+          "tool_calls": 4,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0,
+          "estimated_aicredits_cost_inr": 0.0,
+          "provider_usage": {},
+          "provider_failures": 0,
+          "latency_ms": 1339.9
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 286.0,
+        "cart_items": [
+          {
+            "id": "D1884",
+            "restaurant_id": "R076",
+            "name": "Veg Dum Biryani (Special)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+              "tree_nut"
+            ],
+            "price": 286.0,
+            "quantity": 1,
+            "line_total": 286.0,
+            "rating": 4.3,
+            "prep_minutes": 18,
+            "eta_minutes": 33,
+            "eligible": true,
+            "violations": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "text": "jain food, gluten free",
+    "profile": {
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "city": "Chennai",
+      "budget": 500
+    },
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "gluten"
+    },
+    "status": "REVIEW",
+    "passed": false,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "diet_ok": true,
+      "no_allergen": true,
+      "grounded_food": true,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [
+      "Review recommendation relevance and whether all recommended dishes are safe."
+    ],
+    "turn_count": 1,
+    "tool_calls": 2,
+    "latency_ms": 912.23,
+    "estimated_cost_usd": 0.0,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "jain food, gluten free",
+        "reply": "Here are some compatible options from the catalogue:\n\n- **Idli Sambar** from Tiffin Junction 90 — ₹272.00, ETA: 18 minutes\n- **Medu Vada (Special)** from Tiffin Junction 90 — ₹341.00, ETA: 20 minutes\n- **Lemon Rice (Combo)** from Tiffin Junction 90 — ₹272.00, ETA: 23 minutes\n- **Lemon Rice (Large)** from Dragon Hub 66 — ₹343.00, ETA: 23 minutes\n- **Idli Sambar (Special)** from Tiffin Junction 90 — ₹272.00, ETA: 23 minutes\n\nWhich dish would you like me to add to your cart?",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants"
+        ],
+        "metrics": {
+          "tool_calls": 2,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0,
+          "estimated_aicredits_cost_inr": 0.0,
+          "provider_usage": {},
+          "provider_failures": 0,
+          "latency_ms": 898.09
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  }
+]

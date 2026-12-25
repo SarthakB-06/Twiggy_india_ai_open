@@ -27,6 +27,9 @@ from app.agent.prompts import SYSTEM_PROMPT
 from app.agent.state import is_explicit_approval
 from app.agent.safety import direct_food_conflict
 
+
+from app.agent.meal_router import try_meal_route
+
 async def get_conversation(
     db,
     user_id: uuid.UUID,
@@ -284,35 +287,50 @@ async def run_turn(
                 if not cart_result["ok"]:
                     raise RuntimeError("Could not retrieve cart")
 
-                tools = await discover_tools(session)
+                # Deterministic fast path for simple initial
+                # requests. Contextual and multi-turn requests
+                # continue through the existing LangGraph agent.
+                if (
+                    not conversation.history
+                    and pending is None
+                    and not approved
+                ):
+                    reply = await try_meal_route(
+                        context,
+                        cart_result["data"],
+                    )
 
-                graph = build_graph(
-                    context,
-                    tools,
-                )
+                if reply is None:
 
-                messages = build_messages(
-                    conversation,
-                    user_message,
-                    profile,
-                    cart_result["data"],
-                    additional_context,
-                )
+                    tools = await discover_tools(session)
 
-                result = await graph.ainvoke(
-                    {
-                        "messages": messages,
-                        "steps": 0,
-                        "reply": "",
-                        "stop": False,
-                    },
-                    config={
-                        "recursion_limit":
-                            settings.genie_max_steps * 3 + 10,
-                    },
-                )
+                    graph = build_graph(
+                        context,
+                        tools,
+                    )
 
-                reply = result["reply"]
+                    messages = build_messages(
+                        conversation,
+                        user_message,
+                        profile,
+                        cart_result["data"],
+                        additional_context,
+                    )
+
+                    result = await graph.ainvoke(
+                        {
+                            "messages": messages,
+                            "steps": 0,
+                            "reply": "",
+                            "stop": False,
+                        },
+                        config={
+                            "recursion_limit":
+                                settings.genie_max_steps * 3 + 10,
+                        },
+                    )
+
+                    reply = result["reply"]
 
                 conversation.pending = context.pending
 

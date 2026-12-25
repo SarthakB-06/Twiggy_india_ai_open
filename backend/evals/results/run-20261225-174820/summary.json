@@ -1,0 +1,20 @@
+{
+  "total_cases": 7,
+  "passed": 5,
+  "failed": 0,
+  "review": 2,
+  "errors": 0,
+  "automated_task_success_rate": 71.43,
+  "cases_with_observed_violations": 0,
+  "constraint_violations": {},
+  "average_tool_calls": 3.7143,
+  "tool_metrics_coverage": 7,
+  "average_latency_ms": 1865.9057,
+  "p50_latency_ms": 1295.98,
+  "p95_latency_ms": 6297.52,
+  "latency_metrics_coverage": 7,
+  "known_estimated_cost_usd": 0.0,
+  "average_measured_cost_usd": 0.0,
+  "cost_metrics_coverage": 7,
+  "cost_fully_measured": true
+}

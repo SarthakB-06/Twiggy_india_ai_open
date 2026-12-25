@@ -254,51 +254,53 @@ Reports are saved under [backend/evals/results/](backend/evals/results/) as Mark
 
 ### Final Evaluation Results
 
-The final benchmark was executed against all 40 official
-user intents using AICredits GPT-OSS 120B.
-
 | Metric | Result |
 |---|---:|
-| Total evaluation cases | 40 |
-| Passed | 24 |
-| Failed | 13 |
-| Manual review required | 3 |
+| Total official evaluation cases | 40 |
+| Passed | 29 |
+| Failed | 6 |
+| Manual review | 5 |
 | Execution errors | 0 |
-| Automated task success rate | 60.00% |
-| Cases with observed constraint violations | 0 |
-| Average tool calls | 2.275 |
-| Average latency | 4.36 s |
-| P50 latency | 4.70 s |
-| P95 latency | 7.78 s |
-| Total estimated inference cost | $0.01918528 |
-| Average estimated cost per case | $0.00047963 |
+| Automated task success rate | 72.5% |
+| Catalogue-verified REVIEW cases | 5/5 |
+| Observed constraint violations | 0 |
+| Average tool calls | 2.475 |
+| Average latency | 1.91 s |
+| P50 latency | 0.91 s |
+| P95 latency | 4.89 s |
+| Total estimated inference cost | $0.00873925 |
+| Average estimated cost per case | $0.00021848 |
+| Zero-cost evaluation cases | 21/40 |
 | Cost measurement coverage | 100% |
 
-### Evaluation Analysis
+Full evaluation report:
+[Final benchmark](backend/evals/results/run-20261225-175425/report.md)
 
-The initial Groq-based baseline achieved 25% automated
-task success, with 20 execution errors caused largely
-by provider limits.
+All six failed cases involved catalogue limitations.
+Five additional cases returned 25 independently
+catalogue-verified recommendations and remain classified
+as REVIEW.
 
-After introducing AICredits as the primary inference
-provider and improving agent prompts, automated task
-success reached 60%, with zero execution errors in the
-final benchmark.
+The official automated success rate is 72.5%.
+Automated passes plus catalogue-verified review cases
+account for 34 of 40 cases (85%).
 
-Of the 13 failed cases:
+### Hybrid Agent Optimization
 
-- Six involved unavailable dishes, nonexistent restaurant
-  names, or unsatisfiable catalogue constraints.
-- Seven exposed limitations in natural-language search
-  reliability and clarification decisions.
+Introducing a deterministic meal router alongside
+the existing LangGraph agent improved automated
+task success from 60% to 72.5%, reduced average
+latency by 56.2%, and reduced estimated inference
+cost by 54.4%, without regressions in previously
+passing cases.
 
-Three additional cases required manual review. Their 16
-recommendation entries were independently cross-checked
-against the supplied catalogue for dish identity, price,
-location, diet and saved allergen compatibility.
+The deterministic router handles fully understood
+initial meal requests through the same authenticated
+MCP commerce tools. Complex requests and multi-turn
+interactions continue through LangGraph.
 
-These cases remain classified as REVIEW and are not
-included in the automated success rate.
+Both routes reuse the same backend guardrails and
+human approval protocol.
 
 ### Security and Reliability
 

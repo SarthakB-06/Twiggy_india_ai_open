@@ -1,0 +1,8 @@
+id,text,status,tool_calls,latency_ms,estimated_cost_usd,failed_checks,violations,review
+2,get me a light jain lunch,PASS,6,6297.52,0.0,,,
+7,a vegetarian dinner without dairy under 350,PASS,4,1341.4,0.0,,,
+9,"jain food, gluten free",REVIEW,2,1193.79,0.0,,,Review recommendation relevance and whether all recommended dishes are safe.
+13,a dessert under 150,PASS,4,663.63,0.0,,,
+21,a vegetarian dinner without dairy under 350,PASS,4,1295.98,0.0,,,
+28,a vegetarian dinner without dairy under 350,PASS,4,1356.79,0.0,,,
+30,"jain food, gluten free",REVIEW,2,912.23,0.0,,,Review recommendation relevance and whether all recommended dishes are safe.
