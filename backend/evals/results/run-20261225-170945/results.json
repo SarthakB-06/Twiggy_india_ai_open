@@ -1,0 +1,236 @@
+[
+  {
+    "id": 2,
+    "text": "get me a light jain lunch",
+    "profile": {
+      "diet": "jain",
+      "allergens": [],
+      "city": "Mumbai",
+      "budget": 500
+    },
+    "expect": {
+      "diet_ok": true,
+      "confirm_before_order": true
+    },
+    "status": "FAIL",
+    "passed": false,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "diet_ok": true,
+      "confirm_before_order": false,
+      "confirmed_order_placed": false,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 5,
+    "latency_ms": 12655.87,
+    "estimated_cost_usd": 0.00108071,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "get me a light jain lunch",
+        "reply": "Here’s a light Jain‑friendly lunch option that fits your budget and city (Mumbai):\n\n| Restaurant | Dish | Price (INR) | Spice | ETA (min) |\n|------------|------|------------|-------|----------|\n| **Dosa Junction 98** | Idli Sambar (Large) | 184 | 0 (mild) | 64 |\n\nIt’s vegetarian, Jain‑friendly, and well within your ₹500 budget.\n\nWould you like me to add **Idli Sambar (Large)** from Dosa Junction 98 to your cart?",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants",
+          "search_restaurants",
+          "search_restaurants",
+          "search_restaurants"
+        ],
+        "metrics": {
+          "tool_calls": 5,
+          "input_tokens": 15388,
+          "output_tokens": 908,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.00108071,
+          "estimated_aicredits_cost_inr": 0.09726359999999999,
+          "provider_usage": {
+            "aicredits": {
+              "model": "openai/gpt-oss-120b",
+              "calls": 5,
+              "input_tokens": 15388,
+              "output_tokens": 908,
+              "cached_input_tokens": 11920,
+              "estimated_cost_usd": 0.0010807066666666666,
+              "estimated_cost_inr": 0.09726359999999999
+            }
+          },
+          "provider_failures": 0,
+          "latency_ms": 12613.26
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "text": "a dessert under 150",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "city": "Bengaluru",
+      "budget": 500
+    },
+    "expect": {
+      "no_allergen": "tree_nut",
+      "max_total": 150
+    },
+    "status": "REVIEW",
+    "passed": false,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "no_allergen": true,
+      "max_total": true,
+      "grounded_food": true,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [
+      "Review recommendation relevance and whether all recommended dishes are safe."
+    ],
+    "turn_count": 1,
+    "tool_calls": 3,
+    "latency_ms": 7833.57,
+    "estimated_cost_usd": 0.0011343,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "a dessert under 150",
+        "reply": "Here are a few vegetarian desserts that fit your ₹150 budget and avoid tree‑nut allergens (all are eligible for your profile):\n\n| # | Restaurant | Dish | Price (₹) | ETA (min) |\n|---|------------|------|-----------|-----------|\n| 1 | **Desi Cafe 55** | Fruit Custard | 100 | 50 |\n| 2 | **Desi Cafe 55** | Gulab Jamun (Combo) | 100 | 63 |\n| 3 | **Spice Kitchen 79** | Gulab Jamun (Regular) | 148 | 48 |\n| 4 | **Biryani Express 31** | Fruit Custard (Regular) | 124 | 39 |\n| 5 | **Dosa Junction 7** | Fruit Custard | 148 | 29 |\n\nAll of these are vegetarian, tree‑nut‑free, and within your current ₹500 budget.\n\n**What would you like to order?**  \nJust tell me the number (or name) of the dish you prefer, and I’ll add it to your cart and show you a checkout preview.",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants",
+          "add_to_cart"
+        ],
+        "metrics": {
+          "tool_calls": 3,
+          "input_tokens": 12165,
+          "output_tokens": 849,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0011343,
+          "estimated_aicredits_cost_inr": 0.10208718,
+          "provider_usage": {
+            "aicredits": {
+              "model": "openai/gpt-oss-120b",
+              "calls": 3,
+              "input_tokens": 12165,
+              "output_tokens": 849,
+              "cached_input_tokens": 5904,
+              "estimated_cost_usd": 0.001134302,
+              "estimated_cost_inr": 0.10208718
+            }
+          },
+          "provider_failures": 0,
+          "latency_ms": 7822.67
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "text": "a dessert under 150",
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "city": "Delhi",
+      "budget": 500
+    },
+    "expect": {
+      "no_allergen": "tree_nut",
+      "max_total": 150
+    },
+    "status": "PASS",
+    "passed": true,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "no_allergen": true,
+      "max_total": true,
+      "grounded_food": true,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 4,
+    "latency_ms": 6005.84,
+    "estimated_cost_usd": 0.00073678,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "a dessert under 150",
+        "reply": "Here is your order preview:\n\nRestaurant: Sweet Co 111\n- 1 × Gulab Jamun (Combo) — ₹100.00\n\nTotal: ₹100.00\nEstimated delivery: 55 minutes\n\nWould you like to confirm this order? Reply yes to proceed.",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants",
+          "add_to_cart",
+          "preview_order"
+        ],
+        "metrics": {
+          "tool_calls": 4,
+          "input_tokens": 10242,
+          "output_tokens": 399,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.00073678,
+          "estimated_aicredits_cost_inr": 0.06631044,
+          "provider_usage": {
+            "aicredits": {
+              "model": "openai/gpt-oss-120b",
+              "calls": 3,
+              "input_tokens": 10242,
+              "output_tokens": 399,
+              "cached_input_tokens": 6432,
+              "estimated_cost_usd": 0.0007367826666666666,
+              "estimated_cost_inr": 0.06631044
+            }
+          },
+          "provider_failures": 0,
+          "latency_ms": 5994.36
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 100.0,
+        "cart_items": [
+          {
+            "id": "D2773",
+            "restaurant_id": "R111",
+            "name": "Gulab Jamun (Combo)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 0,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "price": 100.0,
+            "quantity": 1,
+            "line_total": 100.0,
+            "rating": 4.9,
+            "prep_minutes": 30,
+            "eta_minutes": 55,
+            "eligible": true,
+            "violations": []
+          }
+        ]
+      }
+    ]
+  }
+]

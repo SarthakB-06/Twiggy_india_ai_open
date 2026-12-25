@@ -1,0 +1,4 @@
+id,text,status,tool_calls,latency_ms,estimated_cost_usd,failed_checks,violations,review
+2,get me a light jain lunch,FAIL,5,12655.87,0.00108071,confirm_before_order; confirmed_order_placed,,
+13,a dessert under 150,REVIEW,3,7833.57,0.0011343,,,Review recommendation relevance and whether all recommended dishes are safe.
+27,a dessert under 150,PASS,4,6005.84,0.00073678,,,

@@ -1,0 +1,2 @@
+id,text,status,tool_calls,latency_ms,estimated_cost_usd,failed_checks,violations,review
+2,get me a light jain lunch,FAIL,2,9414.22,0.0005366,confirm_before_order; confirmed_order_placed,,

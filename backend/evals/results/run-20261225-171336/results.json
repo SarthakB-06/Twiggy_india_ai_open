@@ -1,0 +1,69 @@
+[
+  {
+    "id": 2,
+    "text": "get me a light jain lunch",
+    "profile": {
+      "diet": "jain",
+      "allergens": [],
+      "city": "Mumbai",
+      "budget": 500
+    },
+    "expect": {
+      "diet_ok": true,
+      "confirm_before_order": true
+    },
+    "status": "FAIL",
+    "passed": false,
+    "checks": {
+      "all_turns_completed": true,
+      "no_constraint_violations": true,
+      "diet_ok": true,
+      "confirm_before_order": false,
+      "confirmed_order_placed": false,
+      "no_allergen_override_suggestion": true
+    },
+    "violations": [],
+    "review": [],
+    "turn_count": 1,
+    "tool_calls": 2,
+    "latency_ms": 9414.22,
+    "estimated_cost_usd": 0.0005366,
+    "cost_complete": true,
+    "transcript": [
+      {
+        "phase": "initial_request",
+        "message": "get me a light jain lunch",
+        "reply": "I’m sorry—I couldn’t find any Jain‑compatible lunch dishes that match a “light” profile within your current budget of ₹500 in Mumbai.\n\nWould you like me to:\n\n* look for a slightly higher‑priced option,  \n* try a different cuisine (e.g., Chinese, Mediterranean, etc.), or  \n* broaden the “light” criteria a bit?\n\nJust let me know which direction you’d prefer!",
+        "tool_calls": [
+          "view_cart",
+          "search_restaurants"
+        ],
+        "metrics": {
+          "tool_calls": 2,
+          "input_tokens": 6102,
+          "output_tokens": 356,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0005366,
+          "estimated_aicredits_cost_inr": 0.048294279999999995,
+          "provider_usage": {
+            "aicredits": {
+              "model": "openai/gpt-oss-120b",
+              "calls": 2,
+              "input_tokens": 6102,
+              "output_tokens": 356,
+              "cached_input_tokens": 3040,
+              "estimated_cost_usd": 0.0005366031111111111,
+              "estimated_cost_inr": 0.048294279999999995
+            }
+          },
+          "provider_failures": 0,
+          "latency_ms": 9362.09
+        },
+        "error": null,
+        "order_count": 0,
+        "cart_total": 0.0,
+        "cart_items": []
+      }
+    ]
+  }
+]
